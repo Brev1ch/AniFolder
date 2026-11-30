@@ -1,4 +1,4 @@
-import { DiscussionAuthor } from './Compatibility';
+import { DiscussionAuthor } from './DiscussionAuthor';
 import { Comment, authorName } from '../types/community';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 export const CommentItem = ({ comment, parent, onReply }: Props) => (
   <article id={`comment-${comment.id}`} className="scroll-mt-24 p-4 rounded-lg border border-gray-800" style={{ backgroundColor: '#27222b' }}>
     <div className="flex justify-between items-center mb-2">
-      <DiscussionAuthor name={comment.username} />
+      <DiscussionAuthor authorId={comment.author_id} name={comment.username} />
       <span className="text-xs text-gray-500">
         {new Date(comment.created_at).toLocaleString()}
       </span>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { DiscussionAuthor } from './Compatibility';
+import { DiscussionAuthor } from './DiscussionAuthor';
 import { Topic } from '../types/community';
 
 interface Props {
@@ -23,7 +23,7 @@ export const TopicCard = ({ topic }: Props) => (
     <p className="line-clamp-3">{topic.body}</p>
 
     <div className="flex justify-between items-center text-sm text-gray-400 mt-3">
-      <div className="relative z-10"><DiscussionAuthor name={topic.username} /></div>
+      <div className="relative z-10"><DiscussionAuthor authorId={topic.author_id} name={topic.username} /></div>
       <span className="px-2 py-1 rounded text-xs" style={{ backgroundColor: '#1c191f' }}>
         💬 {topic.comments_count} комм.
       </span>

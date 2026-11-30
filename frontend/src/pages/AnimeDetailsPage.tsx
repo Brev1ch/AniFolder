@@ -1,4 +1,4 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { getAnimeDetails, getAnimeReviews, createReview, patchReview, deleteReview, Review } from '../api/anime';
@@ -8,7 +8,7 @@ import { CollectionControl } from '../components/CollectionControl';
 import { useAuthStore } from '../store';
 
 import {getApiError} from '../api/client';
-import {authorName} from '../types/community';
+import { DiscussionAuthor } from '../components/DiscussionAuthor';
 
 export const AnimeDetailsPage = () => {
   const {id} = useParams();
@@ -182,7 +182,7 @@ const Details = () => {
             reviews.map((review) => (
               <div key={review.id} className="border-b border-gray-800 pb-4 last:border-0">
                 <div className="flex justify-between items-center mb-2">
-                  <span className="font-bold" style={{ color: '#a884b5' }}>{review.user_id && review.username ? <Link to={'/users/'+review.username}>{authorName(review.username)}</Link> : 'удалённый пользователь'}</span>
+                  <DiscussionAuthor authorId={review.user_id} name={review.username} />
                   <span 
                     className="px-2 py-0.5 rounded text-sm font-bold border"
                     style={{ backgroundColor: '#a884b520', color: '#a884b5', borderColor: '#a884b540' }}
