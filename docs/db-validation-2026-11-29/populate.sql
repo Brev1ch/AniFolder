@@ -4,11 +4,18 @@
 \timing on
 BEGIN;
 DO $$
+DECLARE target text; pristine boolean;
 BEGIN
     ASSERT (SELECT version_num FROM alembic_version) = '0002', 'Expected migration 0002';
     ASSERT NOT EXISTS (SELECT 1 FROM users), 'Expected empty users';
     ASSERT NOT EXISTS (SELECT 1 FROM anime), 'Expected empty anime';
     ASSERT NOT EXISTS (SELECT 1 FROM topics), 'Expected empty topics';
+    -- A rolled-back test can leave empty tables with advanced identity sequences.
+    FOREACH target IN ARRAY ARRAY['users','anime','topics'] LOOP
+        EXECUTE format('SELECT last_value = 1 AND NOT is_called FROM %s',
+                       pg_get_serial_sequence(target,'id')) INTO pristine;
+        ASSERT pristine, 'Expected untouched identity sequences; create a fresh DB';
+    END LOOP;
 END $$;
 -- Explicit historical/future partitions keep the fixed workload reproducible over time.
 -- Use the same server/session TimeZone used when applying the migrations.

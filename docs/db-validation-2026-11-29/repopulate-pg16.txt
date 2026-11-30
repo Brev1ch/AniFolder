@@ -1,0 +1,42 @@
+Timing is on.
+BEGIN
+Time: 0.080 ms
+DO
+Time: 3.782 ms
+DO
+Time: 0.820 ms
+INSERT 0 6000
+Time: 119.210 ms
+INSERT 0 12000
+Time: 154.496 ms
+INSERT 0 500
+Time: 4.574 ms
+INSERT 0 300000
+Time: 5600.457 ms (00:05.600)
+INSERT 0 300000
+Time: 3884.123 ms (00:03.884)
+INSERT 0 200
+Time: 3.763 ms
+INSERT 0 60000
+Time: 3948.783 ms (00:03.949)
+ refresh_anime_stats
+---------------------
+                6000
+(1 row)
+
+Time: 175.881 ms
+COMMIT
+Time: 0.370 ms
+ANALYZE
+Time: 515.939 ms
+   relation    | count
+---------------+--------
+ users         |    500
+ anime         |   6000
+ topics        |    200
+ comments      |  60000
+ user_anime    | 300000
+ user_activity | 300000
+(6 rows)
+
+Time: 27.074 ms

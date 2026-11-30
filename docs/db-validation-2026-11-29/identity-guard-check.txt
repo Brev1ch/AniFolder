@@ -1,0 +1,6 @@
+Timing is on.
+BEGIN
+Time: 0.129 ms
+psql:docs/db-validation-2026-11-29/populate.sql:19: ERROR:  Expected untouched identity sequences; create a fresh DB
+CONTEXT:  PL/pgSQL function inline_code_block line 12 at ASSERT
+Time: 34.571 ms

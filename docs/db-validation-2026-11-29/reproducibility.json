@@ -1,0 +1,32 @@
+{
+  "anime": {
+    "status": "PASS",
+    "rows": 6000,
+    "fingerprint": "9ff3d75d7a4a87959bd89f562e25bec7"
+  },
+  "users": {
+    "status": "PASS",
+    "rows": 500,
+    "fingerprint": "03d512b0cb91973f042b2cd8004332db"
+  },
+  "user_anime": {
+    "status": "PASS",
+    "rows": 300000,
+    "fingerprint": "068d4637b20f28db444df0ea0c21ecd1"
+  },
+  "user_activity": {
+    "status": "PASS",
+    "rows": 300000,
+    "fingerprint": "9a6943c7f375aac7fc84b057a8ac0ae0"
+  },
+  "topics": {
+    "status": "PASS",
+    "rows": 200,
+    "fingerprint": "a5f76fa4beb2c974fd12781c312e69dc"
+  },
+  "comments": {
+    "status": "PASS",
+    "rows": 60000,
+    "fingerprint": "904fd074a25065f10033a30b1ef35369"
+  }
+}
