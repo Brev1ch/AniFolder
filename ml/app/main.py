@@ -33,8 +33,7 @@ def create_app(settings: Settings | None = None, *, store: RecommendationStore |
         pool_seconds = perf_counter() - pool_started
 
         def train_on_demand():
-            # Выдача читает готовые строки БД. Тяжёлый стек нужен только при train;
-            # импорт выполняется в рабочем потоке задания, не при старте HTTP.
+            # Тяжёлый стек импортируется в потоке обучения, не при старте HTTP.
             from app.training.train import run_training
             from app.training.db import make_engine
 
@@ -95,7 +94,6 @@ def create_app(settings: Settings | None = None, *, store: RecommendationStore |
 
     @app.get("/health/readiness")
     def readiness(request: Request, store: RecommendationStore = Depends(get_store)) -> dict[str, str]:
-        # Проверяем и соединение, и наличие требуемой таблицы/колонок.
         store.check_ready()
         if not request.app.state.readiness_logged:
             request.app.state.readiness_logged = True
