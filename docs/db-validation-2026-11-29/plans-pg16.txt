@@ -1,0 +1,404 @@
+
+=== list/all / 1 ===
+SELECT user_anime.user_id, user_anime.anime_id, user_anime.status, user_anime.score, user_anime.episodes_watched, user_anime.created_at, user_anime.updated_at, anime.id, anime.anilist_id, anime.mal_id, anime.title_ru, anime.title_en, anime.kind, anime.status AS status_1, anime.episodes, anime.aired_on, anime.description, anime.poster_url, anime.synced_at
+FROM user_anime JOIN anime ON anime.id = user_anime.anime_id
+WHERE user_anime.user_id = $1::BIGINT ORDER BY user_anime.updated_at DESC, user_anime.anime_id DESC
+ LIMIT $2::INTEGER OFFSET $3::INTEGER
+Parameters: (1, 50, 0)
+Limit  (cost=1374.30..1374.43 rows=50 width=934) (actual time=1.276..1.283 rows=50 loops=1)
+  Buffers: shared hit=314
+  ->  Sort  (cost=1374.30..1375.80 rows=598 width=934) (actual time=1.275..1.278 rows=50 loops=1)
+        Sort Key: user_anime.updated_at DESC, user_anime.anime_id DESC
+        Sort Method: top-N heapsort  Memory: 76kB
+        Buffers: shared hit=314
+        ->  Hash Join  (cost=978.68..1354.44 rows=598 width=934) (actual time=0.120..1.041 rows=600 loops=1)
+              Hash Cond: (anime.id = user_anime.anime_id)
+              Buffers: shared hit=314
+              ->  Seq Scan on anime  (cost=0.00..360.00 rows=6000 width=892) (actual time=0.002..0.396 rows=6000 loops=1)
+                    Buffers: shared hit=300
+              ->  Hash  (cost=971.20..971.20 rows=598 width=42) (actual time=0.106..0.107 rows=600 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 54kB
+                    Buffers: shared hit=14
+                    ->  Index Scan Backward using user_anime_pkey on user_anime  (cost=0.42..971.20 rows=598 width=42) (actual time=0.005..0.063 rows=600 loops=1)
+                          Index Cond: (user_id = '1'::bigint)
+                          Buffers: shared hit=14
+Planning:
+  Buffers: shared hit=24
+Planning Time: 0.144 ms
+Execution Time: 1.306 ms
+
+=== list/all / 6 ===
+SELECT user_anime.user_id, user_anime.anime_id, user_anime.status, user_anime.score, user_anime.episodes_watched, user_anime.created_at, user_anime.updated_at, anime.id, anime.anilist_id, anime.mal_id, anime.title_ru, anime.title_en, anime.kind, anime.status AS status_1, anime.episodes, anime.aired_on, anime.description, anime.poster_url, anime.synced_at
+FROM user_anime JOIN anime ON anime.id = user_anime.anime_id
+WHERE user_anime.user_id = $1::BIGINT ORDER BY user_anime.updated_at DESC, user_anime.anime_id DESC
+ LIMIT $2::INTEGER OFFSET $3::INTEGER
+Parameters: (1, 50, 250)
+Limit  (cost=1382.64..1382.77 rows=50 width=934) (actual time=1.373..1.380 rows=50 loops=1)
+  Buffers: shared hit=314
+  ->  Sort  (cost=1382.02..1383.51 rows=598 width=934) (actual time=1.353..1.368 rows=300 loops=1)
+        Sort Key: user_anime.updated_at DESC, user_anime.anime_id DESC
+        Sort Method: quicksort  Memory: 329kB
+        Buffers: shared hit=314
+        ->  Hash Join  (cost=978.68..1354.44 rows=598 width=934) (actual time=0.103..1.077 rows=600 loops=1)
+              Hash Cond: (anime.id = user_anime.anime_id)
+              Buffers: shared hit=314
+              ->  Seq Scan on anime  (cost=0.00..360.00 rows=6000 width=892) (actual time=0.001..0.412 rows=6000 loops=1)
+                    Buffers: shared hit=300
+              ->  Hash  (cost=971.20..971.20 rows=598 width=42) (actual time=0.096..0.096 rows=600 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 54kB
+                    Buffers: shared hit=14
+                    ->  Index Scan Backward using user_anime_pkey on user_anime  (cost=0.42..971.20 rows=598 width=42) (actual time=0.004..0.057 rows=600 loops=1)
+                          Index Cond: (user_id = '1'::bigint)
+                          Buffers: shared hit=14
+Planning:
+  Buffers: shared hit=24
+Planning Time: 0.144 ms
+Execution Time: 1.412 ms
+
+=== list/all / 12 ===
+SELECT user_anime.user_id, user_anime.anime_id, user_anime.status, user_anime.score, user_anime.episodes_watched, user_anime.created_at, user_anime.updated_at, anime.id, anime.anilist_id, anime.mal_id, anime.title_ru, anime.title_en, anime.kind, anime.status AS status_1, anime.episodes, anime.aired_on, anime.description, anime.poster_url, anime.synced_at
+FROM user_anime JOIN anime ON anime.id = user_anime.anime_id
+WHERE user_anime.user_id = $1::BIGINT ORDER BY user_anime.updated_at DESC, user_anime.anime_id DESC
+ LIMIT $2::INTEGER OFFSET $3::INTEGER
+Parameters: (1, 50, 550)
+Limit  (cost=1383.39..1383.51 rows=48 width=934) (actual time=2.164..2.170 rows=50 loops=1)
+  Buffers: shared hit=314
+  ->  Sort  (cost=1382.02..1383.51 rows=598 width=934) (actual time=2.103..2.153 rows=600 loops=1)
+        Sort Key: user_anime.updated_at DESC, user_anime.anime_id DESC
+        Sort Method: quicksort  Memory: 329kB
+        Buffers: shared hit=314
+        ->  Hash Join  (cost=978.68..1354.44 rows=598 width=934) (actual time=0.114..1.548 rows=600 loops=1)
+              Hash Cond: (anime.id = user_anime.anime_id)
+              Buffers: shared hit=314
+              ->  Seq Scan on anime  (cost=0.00..360.00 rows=6000 width=892) (actual time=0.002..0.586 rows=6000 loops=1)
+                    Buffers: shared hit=300
+              ->  Hash  (cost=971.20..971.20 rows=598 width=42) (actual time=0.105..0.106 rows=600 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 54kB
+                    Buffers: shared hit=14
+                    ->  Index Scan Backward using user_anime_pkey on user_anime  (cost=0.42..971.20 rows=598 width=42) (actual time=0.004..0.063 rows=600 loops=1)
+                          Index Cond: (user_id = '1'::bigint)
+                          Buffers: shared hit=14
+Planning:
+  Buffers: shared hit=24
+Planning Time: 0.154 ms
+Execution Time: 2.208 ms
+
+=== list/watching / 1 ===
+SELECT user_anime.user_id, user_anime.anime_id, user_anime.status, user_anime.score, user_anime.episodes_watched, user_anime.created_at, user_anime.updated_at, anime.id, anime.anilist_id, anime.mal_id, anime.title_ru, anime.title_en, anime.kind, anime.status AS status_1, anime.episodes, anime.aired_on, anime.description, anime.poster_url, anime.synced_at
+FROM user_anime JOIN anime ON anime.id = user_anime.anime_id
+WHERE user_anime.user_id = $1::BIGINT AND user_anime.status = $2::list_status ORDER BY user_anime.updated_at DESC, user_anime.anime_id DESC
+ LIMIT $3::INTEGER OFFSET $4::INTEGER
+Parameters: (1, 'watching', 50, 0)
+Limit  (cost=8.77..311.98 rows=50 width=934) (actual time=0.106..0.144 rows=50 loops=1)
+  Buffers: shared hit=159
+  ->  Incremental Sort  (cost=8.77..730.41 rows=119 width=934) (actual time=0.106..0.141 rows=50 loops=1)
+        Sort Key: user_anime.updated_at DESC, user_anime.anime_id DESC
+        Presorted Key: user_anime.updated_at
+        Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 41kB  Peak Memory: 41kB
+        Buffers: shared hit=159
+        ->  Nested Loop  (cost=0.70..726.07 rows=119 width=934) (actual time=0.009..0.118 rows=51 loops=1)
+              Buffers: shared hit=159
+              ->  Index Scan using user_anime_user_status_idx on user_anime  (cost=0.42..214.37 rows=119 width=42) (actual time=0.005..0.012 rows=51 loops=1)
+                    Index Cond: ((user_id = '1'::bigint) AND (status = 'watching'::list_status))
+                    Buffers: shared hit=6
+              ->  Index Scan using anime_pkey on anime  (cost=0.28..4.30 rows=1 width=892) (actual time=0.002..0.002 rows=1 loops=51)
+                    Index Cond: (id = user_anime.anime_id)
+                    Buffers: shared hit=153
+Planning:
+  Buffers: shared hit=24
+Planning Time: 0.153 ms
+Execution Time: 0.164 ms
+
+=== list/watching / 2 ===
+SELECT user_anime.user_id, user_anime.anime_id, user_anime.status, user_anime.score, user_anime.episodes_watched, user_anime.created_at, user_anime.updated_at, anime.id, anime.anilist_id, anime.mal_id, anime.title_ru, anime.title_en, anime.kind, anime.status AS status_1, anime.episodes, anime.aired_on, anime.description, anime.poster_url, anime.synced_at
+FROM user_anime JOIN anime ON anime.id = user_anime.anime_id
+WHERE user_anime.user_id = $1::BIGINT AND user_anime.status = $2::list_status ORDER BY user_anime.updated_at DESC, user_anime.anime_id DESC
+ LIMIT $3::INTEGER OFFSET $4::INTEGER
+Parameters: (1, 'watching', 50, 50)
+Limit  (cost=595.84..595.97 rows=50 width=934) (actual time=1.249..1.255 rows=50 loops=1)
+  Buffers: shared hit=310
+  ->  Sort  (cost=595.72..596.01 rows=119 width=934) (actual time=1.244..1.251 rows=100 loops=1)
+        Sort Key: user_anime.updated_at DESC, user_anime.anime_id DESC
+        Sort Method: quicksort  Memory: 85kB
+        Buffers: shared hit=310
+        ->  Hash Join  (cost=215.85..591.61 rows=119 width=934) (actual time=0.087..1.185 rows=120 loops=1)
+              Hash Cond: (anime.id = user_anime.anime_id)
+              Buffers: shared hit=310
+              ->  Seq Scan on anime  (cost=0.00..360.00 rows=6000 width=892) (actual time=0.004..0.522 rows=6000 loops=1)
+                    Buffers: shared hit=300
+              ->  Hash  (cost=214.37..214.37 rows=119 width=42) (actual time=0.067..0.067 rows=120 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 18kB
+                    Buffers: shared hit=10
+                    ->  Index Scan using user_anime_user_status_idx on user_anime  (cost=0.42..214.37 rows=119 width=42) (actual time=0.012..0.045 rows=120 loops=1)
+                          Index Cond: ((user_id = '1'::bigint) AND (status = 'watching'::list_status))
+                          Buffers: shared hit=10
+Planning:
+  Buffers: shared hit=24
+Planning Time: 0.286 ms
+Execution Time: 1.289 ms
+
+=== list/watching / 3 ===
+SELECT user_anime.user_id, user_anime.anime_id, user_anime.status, user_anime.score, user_anime.episodes_watched, user_anime.created_at, user_anime.updated_at, anime.id, anime.anilist_id, anime.mal_id, anime.title_ru, anime.title_en, anime.kind, anime.status AS status_1, anime.episodes, anime.aired_on, anime.description, anime.poster_url, anime.synced_at
+FROM user_anime JOIN anime ON anime.id = user_anime.anime_id
+WHERE user_anime.user_id = $1::BIGINT AND user_anime.status = $2::list_status ORDER BY user_anime.updated_at DESC, user_anime.anime_id DESC
+ LIMIT $3::INTEGER OFFSET $4::INTEGER
+Parameters: (1, 'watching', 50, 100)
+Limit  (cost=595.97..596.01 rows=19 width=934) (actual time=0.935..0.938 rows=20 loops=1)
+  Buffers: shared hit=310
+  ->  Sort  (cost=595.72..596.01 rows=119 width=934) (actual time=0.928..0.934 rows=120 loops=1)
+        Sort Key: user_anime.updated_at DESC, user_anime.anime_id DESC
+        Sort Method: quicksort  Memory: 85kB
+        Buffers: shared hit=310
+        ->  Hash Join  (cost=215.85..591.61 rows=119 width=934) (actual time=0.083..0.886 rows=120 loops=1)
+              Hash Cond: (anime.id = user_anime.anime_id)
+              Buffers: shared hit=310
+              ->  Seq Scan on anime  (cost=0.00..360.00 rows=6000 width=892) (actual time=0.004..0.409 rows=6000 loops=1)
+                    Buffers: shared hit=300
+              ->  Hash  (cost=214.37..214.37 rows=119 width=42) (actual time=0.066..0.067 rows=120 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 18kB
+                    Buffers: shared hit=10
+                    ->  Index Scan using user_anime_user_status_idx on user_anime  (cost=0.42..214.37 rows=119 width=42) (actual time=0.012..0.045 rows=120 loops=1)
+                          Index Cond: ((user_id = '1'::bigint) AND (status = 'watching'::list_status))
+                          Buffers: shared hit=10
+Planning:
+  Buffers: shared hit=24
+Planning Time: 0.226 ms
+Execution Time: 0.965 ms
+
+=== activity / 1 ===
+SELECT user_activity.id, user_activity.created_at, user_activity.user_id, user_activity.type, user_activity.anime_id, user_activity.payload
+FROM user_activity
+WHERE user_activity.user_id = $1::BIGINT ORDER BY user_activity.created_at DESC, user_activity.id DESC
+ LIMIT $2::INTEGER
+Parameters: (1, 51)
+Limit  (cost=8.09..96.58 rows=51 width=65) (actual time=0.030..0.043 rows=51 loops=1)
+  Buffers: shared hit=16
+  ->  Incremental Sort  (cost=8.09..1047.46 rows=599 width=65) (actual time=0.030..0.040 rows=51 loops=1)
+        Sort Key: user_activity.created_at DESC, user_activity.id DESC
+        Presorted Key: user_activity.created_at
+        Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 29kB  Peak Memory: 29kB
+        Buffers: shared hit=16
+        ->  Merge Append  (cost=1.19..1030.99 rows=599 width=65) (actual time=0.015..0.026 rows=53 loops=1)
+              Sort Key: user_activity.created_at DESC
+              Buffers: shared hit=16
+              ->  Index Scan using user_activity_p2026_11_user_id_created_at_idx on user_activity_p2026_11 user_activity_1  (cost=0.29..334.90 rows=199 width=65) (actual time=0.007..0.007 rows=1 loops=1)
+                    Index Cond: (user_id = '1'::bigint)
+                    Buffers: shared hit=3
+              ->  Index Scan using user_activity_p2026_12_user_id_created_at_idx on user_activity_p2026_12 user_activity_2  (cost=0.29..334.90 rows=199 width=65) (actual time=0.003..0.003 rows=1 loops=1)
+                    Index Cond: (user_id = '1'::bigint)
+                    Buffers: shared hit=3
+              ->  Index Scan using user_activity_p2027_01_user_id_created_at_idx on user_activity_p2027_01 user_activity_3  (cost=0.29..334.90 rows=199 width=65) (actual time=0.003..0.010 rows=53 loops=1)
+                    Index Cond: (user_id = '1'::bigint)
+                    Buffers: shared hit=6
+              ->  Index Scan using user_activity_p2027_02_user_id_created_at_idx on user_activity_p2027_02 user_activity_4  (cost=0.12..8.14 rows=1 width=68) (actual time=0.001..0.001 rows=0 loops=1)
+                    Index Cond: (user_id = '1'::bigint)
+                    Buffers: shared hit=2
+              ->  Index Scan using user_activity_default_user_id_created_at_idx on user_activity_default user_activity_5  (cost=0.12..8.14 rows=1 width=68) (actual time=0.001..0.001 rows=0 loops=1)
+                    Index Cond: (user_id = '1'::bigint)
+                    Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.122 ms
+Execution Time: 0.062 ms
+
+=== activity / 6 ===
+SELECT user_activity.id, user_activity.created_at, user_activity.user_id, user_activity.type, user_activity.anime_id, user_activity.payload
+FROM user_activity
+WHERE user_activity.user_id = $1::BIGINT AND user_activity.created_at <= $2::TIMESTAMP WITH TIME ZONE AND (user_activity.created_at, user_activity.id) < ($3::TIMESTAMP WITH TIME ZONE, $4::BIGINT) ORDER BY user_activity.created_at DESC, user_activity.id DESC
+ LIMIT $5::INTEGER
+Parameters: (1, datetime.datetime(2026, 12, 15, 0, 0, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 15, 0, 0, 37, tzinfo=datetime.timezone.utc), 351, 51)
+Limit  (cost=4.82..105.22 rows=51 width=65) (actual time=0.028..0.040 rows=51 loops=1)
+  Buffers: shared hit=8
+  ->  Incremental Sort  (cost=4.82..620.97 rows=313 width=65) (actual time=0.027..0.037 rows=51 loops=1)
+        Sort Key: user_activity.created_at DESC, user_activity.id DESC
+        Presorted Key: user_activity.created_at
+        Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 29kB  Peak Memory: 29kB
+        Buffers: shared hit=8
+        ->  Merge Append  (cost=0.73..612.40 rows=313 width=65) (actual time=0.012..0.024 rows=55 loops=1)
+              Sort Key: user_activity.created_at DESC
+              Buffers: shared hit=8
+              ->  Index Scan using user_activity_p2026_11_user_id_created_at_idx on user_activity_p2026_11 user_activity_1  (cost=0.29..336.89 rows=199 width=65) (actual time=0.007..0.007 rows=1 loops=1)
+                    Index Cond: ((user_id = '1'::bigint) AND (created_at <= '2026-12-15 03:00:37+03'::timestamp with time zone) AND (created_at <= '2026-12-15 03:00:37+03'::timestamp with time zone))
+                    Filter: (ROW(created_at, id) < ROW('2026-12-15 03:00:37+03'::timestamp with time zone, '351'::bigint))
+                    Buffers: shared hit=3
+              ->  Index Scan using user_activity_p2026_12_user_id_created_at_idx on user_activity_p2026_12 user_activity_2  (cost=0.29..263.28 rows=113 width=65) (actual time=0.004..0.012 rows=55 loops=1)
+                    Index Cond: ((user_id = '1'::bigint) AND (created_at <= '2026-12-15 03:00:37+03'::timestamp with time zone) AND (created_at <= '2026-12-15 03:00:37+03'::timestamp with time zone))
+                    Filter: (ROW(created_at, id) < ROW('2026-12-15 03:00:37+03'::timestamp with time zone, '351'::bigint))
+                    Rows Removed by Filter: 2
+                    Buffers: shared hit=3
+              ->  Index Scan using user_activity_default_user_id_created_at_idx on user_activity_default user_activity_3  (cost=0.12..8.15 rows=1 width=68) (actual time=0.001..0.001 rows=0 loops=1)
+                    Index Cond: ((user_id = '1'::bigint) AND (created_at <= '2026-12-15 03:00:37+03'::timestamp with time zone) AND (created_at <= '2026-12-15 03:00:37+03'::timestamp with time zone))
+                    Filter: (ROW(created_at, id) < ROW('2026-12-15 03:00:37+03'::timestamp with time zone, '351'::bigint))
+                    Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=2
+Planning Time: 0.096 ms
+Execution Time: 0.056 ms
+
+=== activity / 12 ===
+SELECT user_activity.id, user_activity.created_at, user_activity.user_id, user_activity.type, user_activity.anime_id, user_activity.payload
+FROM user_activity
+WHERE user_activity.user_id = $1::BIGINT AND user_activity.created_at <= $2::TIMESTAMP WITH TIME ZONE AND (user_activity.created_at, user_activity.id) < ($3::TIMESTAMP WITH TIME ZONE, $4::BIGINT) ORDER BY user_activity.created_at DESC, user_activity.id DESC
+ LIMIT $5::INTEGER
+Parameters: (1, datetime.datetime(2026, 11, 15, 0, 0, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 11, 15, 0, 0, 12, tzinfo=datetime.timezone.utc), 51, 51)
+Limit  (cost=99.34..99.37 rows=14 width=65) (actual time=0.049..0.055 rows=50 loops=1)
+  Buffers: shared hit=3
+  ->  Sort  (cost=99.34..99.37 rows=14 width=65) (actual time=0.049..0.051 rows=50 loops=1)
+        Sort Key: user_activity.created_at DESC, user_activity.id DESC
+        Sort Method: quicksort  Memory: 31kB
+        Buffers: shared hit=3
+        ->  Append  (cost=0.29..99.07 rows=14 width=65) (actual time=0.009..0.032 rows=50 loops=1)
+              Buffers: shared hit=3
+              ->  Index Scan using user_activity_p2026_11_user_id_created_at_idx on user_activity_p2026_11 user_activity_1  (cost=0.29..99.00 rows=13 width=65) (actual time=0.009..0.024 rows=50 loops=1)
+                    Index Cond: ((user_id = '1'::bigint) AND (created_at <= '2026-11-15 03:00:12+03'::timestamp with time zone) AND (created_at <= '2026-11-15 03:00:12+03'::timestamp with time zone))
+                    Filter: (ROW(created_at, id) < ROW('2026-11-15 03:00:12+03'::timestamp with time zone, '51'::bigint))
+                    Rows Removed by Filter: 2
+                    Buffers: shared hit=3
+              ->  Seq Scan on user_activity_default user_activity_2  (cost=0.00..0.00 rows=1 width=68) (actual time=0.001..0.001 rows=0 loops=1)
+                    Filter: ((created_at <= '2026-11-15 03:00:12+03'::timestamp with time zone) AND (user_id = '1'::bigint) AND (ROW(created_at, id) < ROW('2026-11-15 03:00:12+03'::timestamp with time zone, '51'::bigint)))
+Planning:
+  Buffers: shared hit=2
+Planning Time: 0.109 ms
+Execution Time: 0.071 ms
+
+=== activity / exhausted ===
+SELECT user_activity.id, user_activity.created_at, user_activity.user_id, user_activity.type, user_activity.anime_id, user_activity.payload
+FROM user_activity
+WHERE user_activity.user_id = $1::BIGINT AND user_activity.created_at <= $2::TIMESTAMP WITH TIME ZONE AND (user_activity.created_at, user_activity.id) < ($3::TIMESTAMP WITH TIME ZONE, $4::BIGINT) ORDER BY user_activity.created_at DESC, user_activity.id DESC
+ LIMIT $5::INTEGER
+Parameters: (1, datetime.datetime(2026, 11, 15, 0, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 11, 15, 0, 0, tzinfo=datetime.timezone.utc), 1, 51)
+Limit  (cost=13.67..13.68 rows=2 width=66) (actual time=0.007..0.008 rows=0 loops=1)
+  Buffers: shared hit=3
+  ->  Sort  (cost=13.67..13.68 rows=2 width=66) (actual time=0.007..0.007 rows=0 loops=1)
+        Sort Key: user_activity.created_at DESC, user_activity.id DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=3
+        ->  Append  (cost=0.29..13.66 rows=2 width=66) (actual time=0.006..0.006 rows=0 loops=1)
+              Buffers: shared hit=3
+              ->  Index Scan using user_activity_p2026_11_user_id_created_at_idx on user_activity_p2026_11 user_activity_1  (cost=0.29..13.65 rows=1 width=65) (actual time=0.005..0.005 rows=0 loops=1)
+                    Index Cond: ((user_id = '1'::bigint) AND (created_at <= '2026-11-15 03:00:00+03'::timestamp with time zone) AND (created_at <= '2026-11-15 03:00:00+03'::timestamp with time zone))
+                    Filter: (ROW(created_at, id) < ROW('2026-11-15 03:00:00+03'::timestamp with time zone, '1'::bigint))
+                    Rows Removed by Filter: 4
+                    Buffers: shared hit=3
+              ->  Seq Scan on user_activity_default user_activity_2  (cost=0.00..0.00 rows=1 width=68) (actual time=0.001..0.001 rows=0 loops=1)
+                    Filter: ((created_at <= '2026-11-15 03:00:00+03'::timestamp with time zone) AND (user_id = '1'::bigint) AND (ROW(created_at, id) < ROW('2026-11-15 03:00:00+03'::timestamp with time zone, '1'::bigint)))
+Planning:
+  Buffers: shared hit=2
+Planning Time: 0.093 ms
+Execution Time: 0.017 ms
+
+=== comments / 1 ===
+SELECT comments.id, comments.created_at, comments.topic_id, comments.author_id, comments.parent_id, comments.body
+FROM comments
+WHERE comments.topic_id = $1::BIGINT ORDER BY comments.created_at DESC, comments.id DESC
+ LIMIT $2::INTEGER
+Parameters: (1, 51)
+Limit  (cost=5.34..83.80 rows=51 width=65) (actual time=0.027..0.040 rows=51 loops=1)
+  Buffers: shared hit=9
+  ->  Incremental Sort  (cost=5.34..468.41 rows=301 width=65) (actual time=0.027..0.037 rows=51 loops=1)
+        Sort Key: comments.created_at DESC, comments.id DESC
+        Presorted Key: comments.created_at
+        Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 29kB  Peak Memory: 29kB
+        Buffers: shared hit=9
+        ->  Merge Append  (cost=0.72..460.26 rows=301 width=65) (actual time=0.011..0.022 rows=52 loops=1)
+              Sort Key: comments.created_at DESC
+              Buffers: shared hit=9
+              ->  Index Scan Backward using comments_p2026_topic_id_created_at_idx on comments_p2026 comments_1  (cost=0.29..223.22 rows=150 width=64) (actual time=0.006..0.006 rows=1 loops=1)
+                    Index Cond: (topic_id = '1'::bigint)
+                    Buffers: shared hit=3
+              ->  Index Scan Backward using comments_p2027_topic_id_created_at_idx on comments_p2027 comments_2  (cost=0.29..224.97 rows=150 width=65) (actual time=0.004..0.011 rows=52 loops=1)
+                    Index Cond: (topic_id = '1'::bigint)
+                    Buffers: shared hit=4
+              ->  Index Scan Backward using comments_default_topic_id_created_at_idx on comments_default comments_3  (cost=0.12..8.14 rows=1 width=72) (actual time=0.001..0.001 rows=0 loops=1)
+                    Index Cond: (topic_id = '1'::bigint)
+                    Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.122 ms
+Execution Time: 0.055 ms
+
+=== comments / 3 ===
+SELECT comments.id, comments.created_at, comments.topic_id, comments.author_id, comments.parent_id, comments.body
+FROM comments
+WHERE comments.topic_id = $1::BIGINT AND comments.created_at <= $2::TIMESTAMP WITH TIME ZONE AND (comments.created_at, comments.id) < ($3::TIMESTAMP WITH TIME ZONE, $4::BIGINT) ORDER BY comments.created_at DESC, comments.id DESC
+ LIMIT $5::INTEGER
+Parameters: (1, datetime.datetime(2027, 1, 15, 0, 0, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2027, 1, 15, 0, 0, 16, tzinfo=datetime.timezone.utc), 201, 51)
+Limit  (cost=4.00..104.22 rows=51 width=64) (actual time=0.036..0.054 rows=51 loops=1)
+  Buffers: shared hit=9
+  ->  Incremental Sort  (cost=4.00..332.17 rows=167 width=64) (actual time=0.036..0.050 rows=51 loops=1)
+        Sort Key: comments.created_at DESC, comments.id DESC
+        Presorted Key: comments.created_at
+        Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 29kB  Peak Memory: 29kB
+        Buffers: shared hit=9
+        ->  Merge Append  (cost=0.72..327.00 rows=167 width=64) (actual time=0.015..0.031 rows=54 loops=1)
+              Sort Key: comments.created_at DESC
+              Buffers: shared hit=9
+              ->  Index Scan Backward using comments_p2026_topic_id_created_at_idx on comments_p2026 comments_1  (cost=0.29..224.72 rows=150 width=64) (actual time=0.009..0.010 rows=4 loops=1)
+                    Index Cond: ((topic_id = '1'::bigint) AND (created_at <= '2027-01-15 03:00:16+03'::timestamp with time zone) AND (created_at <= '2027-01-15 03:00:16+03'::timestamp with time zone))
+                    Filter: (ROW(created_at, id) < ROW('2027-01-15 03:00:16+03'::timestamp with time zone, '201'::bigint))
+                    Buffers: shared hit=3
+              ->  Index Scan Backward using comments_p2027_topic_id_created_at_idx on comments_p2027 comments_2  (cost=0.29..91.94 rows=16 width=65) (actual time=0.004..0.015 rows=50 loops=1)
+                    Index Cond: ((topic_id = '1'::bigint) AND (created_at <= '2027-01-15 03:00:16+03'::timestamp with time zone) AND (created_at <= '2027-01-15 03:00:16+03'::timestamp with time zone))
+                    Filter: (ROW(created_at, id) < ROW('2027-01-15 03:00:16+03'::timestamp with time zone, '201'::bigint))
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=4
+              ->  Index Scan Backward using comments_default_topic_id_created_at_idx on comments_default comments_3  (cost=0.12..8.15 rows=1 width=72) (actual time=0.001..0.001 rows=0 loops=1)
+                    Index Cond: ((topic_id = '1'::bigint) AND (created_at <= '2027-01-15 03:00:16+03'::timestamp with time zone) AND (created_at <= '2027-01-15 03:00:16+03'::timestamp with time zone))
+                    Filter: (ROW(created_at, id) < ROW('2027-01-15 03:00:16+03'::timestamp with time zone, '201'::bigint))
+                    Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.226 ms
+Execution Time: 0.075 ms
+
+=== comments / 6 ===
+SELECT comments.id, comments.created_at, comments.topic_id, comments.author_id, comments.parent_id, comments.body
+FROM comments
+WHERE comments.topic_id = $1::BIGINT AND comments.created_at <= $2::TIMESTAMP WITH TIME ZONE AND (comments.created_at, comments.id) < ($3::TIMESTAMP WITH TIME ZONE, $4::BIGINT) ORDER BY comments.created_at DESC, comments.id DESC
+ LIMIT $5::INTEGER
+Parameters: (1, datetime.datetime(2026, 11, 15, 0, 0, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 11, 15, 0, 0, 16, tzinfo=datetime.timezone.utc), 51, 51)
+Limit  (cost=92.37..92.41 rows=17 width=64) (actual time=0.027..0.032 rows=50 loops=1)
+  Buffers: shared hit=4
+  ->  Sort  (cost=92.37..92.41 rows=17 width=64) (actual time=0.027..0.029 rows=50 loops=1)
+        Sort Key: comments.created_at DESC, comments.id DESC
+        Sort Method: quicksort  Memory: 31kB
+        Buffers: shared hit=4
+        ->  Append  (cost=0.29..92.02 rows=17 width=64) (actual time=0.006..0.018 rows=50 loops=1)
+              Buffers: shared hit=4
+              ->  Index Scan Backward using comments_p2026_topic_id_created_at_idx on comments_p2026 comments_1  (cost=0.29..91.94 rows=16 width=64) (actual time=0.006..0.014 rows=50 loops=1)
+                    Index Cond: ((topic_id = '1'::bigint) AND (created_at <= '2026-11-15 03:00:16+03'::timestamp with time zone) AND (created_at <= '2026-11-15 03:00:16+03'::timestamp with time zone))
+                    Filter: (ROW(created_at, id) < ROW('2026-11-15 03:00:16+03'::timestamp with time zone, '51'::bigint))
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=4
+              ->  Seq Scan on comments_default comments_2  (cost=0.00..0.00 rows=1 width=72) (actual time=0.001..0.001 rows=0 loops=1)
+                    Filter: ((created_at <= '2026-11-15 03:00:16+03'::timestamp with time zone) AND (topic_id = '1'::bigint) AND (ROW(created_at, id) < ROW('2026-11-15 03:00:16+03'::timestamp with time zone, '51'::bigint)))
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.098 ms
+Execution Time: 0.044 ms
+
+=== comments / exhausted ===
+SELECT comments.id, comments.created_at, comments.topic_id, comments.author_id, comments.parent_id, comments.body
+FROM comments
+WHERE comments.topic_id = $1::BIGINT AND comments.created_at <= $2::TIMESTAMP WITH TIME ZONE AND (comments.created_at, comments.id) < ($3::TIMESTAMP WITH TIME ZONE, $4::BIGINT) ORDER BY comments.created_at DESC, comments.id DESC
+ LIMIT $5::INTEGER
+Parameters: (1, datetime.datetime(2026, 11, 15, 0, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 11, 15, 0, 0, tzinfo=datetime.timezone.utc), 1, 51)
+Limit  (cost=11.89..11.89 rows=2 width=68) (actual time=0.011..0.011 rows=0 loops=1)
+  Buffers: shared hit=4
+  ->  Sort  (cost=11.89..11.89 rows=2 width=68) (actual time=0.010..0.010 rows=0 loops=1)
+        Sort Key: comments.created_at DESC, comments.id DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=4
+        ->  Append  (cost=0.29..11.88 rows=2 width=68) (actual time=0.009..0.009 rows=0 loops=1)
+              Buffers: shared hit=4
+              ->  Index Scan Backward using comments_p2026_topic_id_created_at_idx on comments_p2026 comments_1  (cost=0.29..11.87 rows=1 width=64) (actual time=0.007..0.007 rows=0 loops=1)
+                    Index Cond: ((topic_id = '1'::bigint) AND (created_at <= '2026-11-15 03:00:00+03'::timestamp with time zone) AND (created_at <= '2026-11-15 03:00:00+03'::timestamp with time zone))
+                    Filter: (ROW(created_at, id) < ROW('2026-11-15 03:00:00+03'::timestamp with time zone, '1'::bigint))
+                    Rows Removed by Filter: 3
+                    Buffers: shared hit=4
+              ->  Seq Scan on comments_default comments_2  (cost=0.00..0.00 rows=1 width=72) (actual time=0.001..0.001 rows=0 loops=1)
+                    Filter: ((created_at <= '2026-11-15 03:00:00+03'::timestamp with time zone) AND (topic_id = '1'::bigint) AND (ROW(created_at, id) < ROW('2026-11-15 03:00:00+03'::timestamp with time zone, '1'::bigint)))
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.168 ms
+Execution Time: 0.024 ms

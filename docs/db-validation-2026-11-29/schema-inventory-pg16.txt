@@ -1,0 +1,194 @@
+ version_num
+-------------
+ 0002
+(1 row)
+
+ extname | extversion
+---------+------------
+ pg_trgm | 1.6
+(1 row)
+
+        relname         | estimated_rows | heap_pages
+------------------------+----------------+------------
+ anime                  |           6000 |        300
+ comments_p2026         |          30000 |        325
+ user_activity_p2026_11 |         100000 |       1235
+ user_anime             |         300000 |       2728
+ users                  |            500 |          8
+(5 rows)
+
+       tablename        |                   indexname                   |                                                              indexdef
+------------------------+-----------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------
+ alembic_version        | alembic_version_pkc                           | CREATE UNIQUE INDEX alembic_version_pkc ON public.alembic_version USING btree (version_num)
+ anime                  | anime_anilist_id_key                          | CREATE UNIQUE INDEX anime_anilist_id_key ON public.anime USING btree (anilist_id)
+ anime                  | anime_kind_aired_on_idx                       | CREATE INDEX anime_kind_aired_on_idx ON public.anime USING btree (kind, aired_on)
+ anime                  | anime_mal_id_key                              | CREATE UNIQUE INDEX anime_mal_id_key ON public.anime USING btree (mal_id)
+ anime                  | anime_pkey                                    | CREATE UNIQUE INDEX anime_pkey ON public.anime USING btree (id)
+ anime                  | anime_title_en_trgm_idx                       | CREATE INDEX anime_title_en_trgm_idx ON public.anime USING gin (title_en gin_trgm_ops)
+ anime                  | anime_title_ru_trgm_idx                       | CREATE INDEX anime_title_ru_trgm_idx ON public.anime USING gin (title_ru gin_trgm_ops)
+ anime_genres           | anime_genres_genre_id_idx                     | CREATE INDEX anime_genres_genre_id_idx ON public.anime_genres USING btree (genre_id, anime_id)
+ anime_genres           | anime_genres_pkey                             | CREATE UNIQUE INDEX anime_genres_pkey ON public.anime_genres USING btree (anime_id, genre_id)
+ anime_stats            | anime_stats_pkey                              | CREATE UNIQUE INDEX anime_stats_pkey ON public.anime_stats USING btree (anime_id)
+ anime_stats_dirty      | anime_stats_dirty_pkey                        | CREATE UNIQUE INDEX anime_stats_dirty_pkey ON public.anime_stats_dirty USING btree (anime_id)
+ comments               | comments_author_id_idx                        | CREATE INDEX comments_author_id_idx ON ONLY public.comments USING btree (author_id)
+ comments               | comments_id_idx                               | CREATE INDEX comments_id_idx ON ONLY public.comments USING btree (id)
+ comments               | comments_pkey                                 | CREATE UNIQUE INDEX comments_pkey ON ONLY public.comments USING btree (id, created_at)
+ comments               | comments_topic_created_idx                    | CREATE INDEX comments_topic_created_idx ON ONLY public.comments USING btree (topic_id, created_at)
+ comments_default       | comments_default_author_id_idx                | CREATE INDEX comments_default_author_id_idx ON public.comments_default USING btree (author_id)
+ comments_default       | comments_default_id_idx                       | CREATE INDEX comments_default_id_idx ON public.comments_default USING btree (id)
+ comments_default       | comments_default_pkey                         | CREATE UNIQUE INDEX comments_default_pkey ON public.comments_default USING btree (id, created_at)
+ comments_default       | comments_default_topic_id_created_at_idx      | CREATE INDEX comments_default_topic_id_created_at_idx ON public.comments_default USING btree (topic_id, created_at)
+ comments_p2026         | comments_p2026_author_id_idx                  | CREATE INDEX comments_p2026_author_id_idx ON public.comments_p2026 USING btree (author_id)
+ comments_p2026         | comments_p2026_id_idx                         | CREATE INDEX comments_p2026_id_idx ON public.comments_p2026 USING btree (id)
+ comments_p2026         | comments_p2026_pkey                           | CREATE UNIQUE INDEX comments_p2026_pkey ON public.comments_p2026 USING btree (id, created_at)
+ comments_p2026         | comments_p2026_topic_id_created_at_idx        | CREATE INDEX comments_p2026_topic_id_created_at_idx ON public.comments_p2026 USING btree (topic_id, created_at)
+ comments_p2027         | comments_p2027_author_id_idx                  | CREATE INDEX comments_p2027_author_id_idx ON public.comments_p2027 USING btree (author_id)
+ comments_p2027         | comments_p2027_id_idx                         | CREATE INDEX comments_p2027_id_idx ON public.comments_p2027 USING btree (id)
+ comments_p2027         | comments_p2027_pkey                           | CREATE UNIQUE INDEX comments_p2027_pkey ON public.comments_p2027 USING btree (id, created_at)
+ comments_p2027         | comments_p2027_topic_id_created_at_idx        | CREATE INDEX comments_p2027_topic_id_created_at_idx ON public.comments_p2027 USING btree (topic_id, created_at)
+ genres                 | genres_name_en_key                            | CREATE UNIQUE INDEX genres_name_en_key ON public.genres USING btree (name_en)
+ genres                 | genres_pkey                                   | CREATE UNIQUE INDEX genres_pkey ON public.genres USING btree (id)
+ recommendations        | recommendations_pkey                          | CREATE UNIQUE INDEX recommendations_pkey ON public.recommendations USING btree (user_id, anime_id)
+ recommendations        | recommendations_user_relevance_idx            | CREATE INDEX recommendations_user_relevance_idx ON public.recommendations USING btree (user_id, relevance DESC)
+ refresh_tokens         | refresh_tokens_pkey                           | CREATE UNIQUE INDEX refresh_tokens_pkey ON public.refresh_tokens USING btree (id)
+ refresh_tokens         | refresh_tokens_token_hash_key                 | CREATE UNIQUE INDEX refresh_tokens_token_hash_key ON public.refresh_tokens USING btree (token_hash)
+ refresh_tokens         | refresh_tokens_user_id_idx                    | CREATE INDEX refresh_tokens_user_id_idx ON public.refresh_tokens USING btree (user_id)
+ reviews                | reviews_anime_created_idx                     | CREATE INDEX reviews_anime_created_idx ON public.reviews USING btree (anime_id, created_at DESC)
+ reviews                | reviews_one_per_anime                         | CREATE UNIQUE INDEX reviews_one_per_anime ON public.reviews USING btree (user_id, anime_id)
+ reviews                | reviews_pkey                                  | CREATE UNIQUE INDEX reviews_pkey ON public.reviews USING btree (id)
+ topics                 | topics_anime_last_comment_idx                 | CREATE INDEX topics_anime_last_comment_idx ON public.topics USING btree (anime_id, last_comment_at DESC)
+ topics                 | topics_author_id_idx                          | CREATE INDEX topics_author_id_idx ON public.topics USING btree (author_id)
+ topics                 | topics_last_comment_idx                       | CREATE INDEX topics_last_comment_idx ON public.topics USING btree (last_comment_at DESC)
+ topics                 | topics_pkey                                   | CREATE UNIQUE INDEX topics_pkey ON public.topics USING btree (id)
+ user_activity          | user_activity_pkey                            | CREATE UNIQUE INDEX user_activity_pkey ON ONLY public.user_activity USING btree (id, created_at)
+ user_activity          | user_activity_user_created_idx                | CREATE INDEX user_activity_user_created_idx ON ONLY public.user_activity USING btree (user_id, created_at DESC)
+ user_activity_default  | user_activity_default_pkey                    | CREATE UNIQUE INDEX user_activity_default_pkey ON public.user_activity_default USING btree (id, created_at)
+ user_activity_default  | user_activity_default_user_id_created_at_idx  | CREATE INDEX user_activity_default_user_id_created_at_idx ON public.user_activity_default USING btree (user_id, created_at DESC)
+ user_activity_p2026_11 | user_activity_p2026_11_pkey                   | CREATE UNIQUE INDEX user_activity_p2026_11_pkey ON public.user_activity_p2026_11 USING btree (id, created_at)
+ user_activity_p2026_11 | user_activity_p2026_11_user_id_created_at_idx | CREATE INDEX user_activity_p2026_11_user_id_created_at_idx ON public.user_activity_p2026_11 USING btree (user_id, created_at DESC)
+ user_activity_p2026_12 | user_activity_p2026_12_pkey                   | CREATE UNIQUE INDEX user_activity_p2026_12_pkey ON public.user_activity_p2026_12 USING btree (id, created_at)
+ user_activity_p2026_12 | user_activity_p2026_12_user_id_created_at_idx | CREATE INDEX user_activity_p2026_12_user_id_created_at_idx ON public.user_activity_p2026_12 USING btree (user_id, created_at DESC)
+ user_activity_p2027_01 | user_activity_p2027_01_pkey                   | CREATE UNIQUE INDEX user_activity_p2027_01_pkey ON public.user_activity_p2027_01 USING btree (id, created_at)
+ user_activity_p2027_01 | user_activity_p2027_01_user_id_created_at_idx | CREATE INDEX user_activity_p2027_01_user_id_created_at_idx ON public.user_activity_p2027_01 USING btree (user_id, created_at DESC)
+ user_activity_p2027_02 | user_activity_p2027_02_pkey                   | CREATE UNIQUE INDEX user_activity_p2027_02_pkey ON public.user_activity_p2027_02 USING btree (id, created_at)
+ user_activity_p2027_02 | user_activity_p2027_02_user_id_created_at_idx | CREATE INDEX user_activity_p2027_02_user_id_created_at_idx ON public.user_activity_p2027_02 USING btree (user_id, created_at DESC)
+ user_anime             | user_anime_anime_id_idx                       | CREATE INDEX user_anime_anime_id_idx ON public.user_anime USING btree (anime_id)
+ user_anime             | user_anime_pkey                               | CREATE UNIQUE INDEX user_anime_pkey ON public.user_anime USING btree (user_id, anime_id)
+ user_anime             | user_anime_user_status_idx                    | CREATE INDEX user_anime_user_status_idx ON public.user_anime USING btree (user_id, status, updated_at DESC)
+ users                  | users_email_lower_key                         | CREATE UNIQUE INDEX users_email_lower_key ON public.users USING btree (lower((email)::text))
+ users                  | users_pkey                                    | CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)
+ users                  | users_username_lower_key                      | CREATE UNIQUE INDEX users_username_lower_key ON public.users USING btree (lower((username)::text))
+(59 rows)
+
+        relation        |            conname            |                                                                                                 definition
+------------------------+-------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ alembic_version        | alembic_version_pkc           | PRIMARY KEY (version_num)
+ users                  | users_bio_length              | CHECK ((char_length(bio) <= 2000))
+ users                  | users_pkey                    | PRIMARY KEY (id)
+ users                  | users_username_format         | CHECK (((username)::text ~ '^[A-Za-z0-9_]{3,32}$'::text))
+ refresh_tokens         | refresh_tokens_pkey           | PRIMARY KEY (id)
+ refresh_tokens         | refresh_tokens_token_hash_key | UNIQUE (token_hash)
+ refresh_tokens         | refresh_tokens_user_id_fkey   | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+ anime                  | anime_anilist_id_key          | UNIQUE (anilist_id)
+ anime                  | anime_episodes_nonneg         | CHECK ((episodes >= 0))
+ anime                  | anime_mal_id_key              | UNIQUE (mal_id)
+ anime                  | anime_pkey                    | PRIMARY KEY (id)
+ anime                  | anime_status_valid            | CHECK (((status)::text = ANY ((ARRAY['announced'::character varying, 'ongoing'::character varying, 'released'::character varying, 'hiatus'::character varying, 'cancelled'::character varying])::text[])))
+ genres                 | genres_name_en_key            | UNIQUE (name_en)
+ genres                 | genres_pkey                   | PRIMARY KEY (id)
+ anime_genres           | anime_genres_anime_id_fkey    | FOREIGN KEY (anime_id) REFERENCES anime(id) ON DELETE CASCADE
+ anime_genres           | anime_genres_genre_id_fkey    | FOREIGN KEY (genre_id) REFERENCES genres(id) ON DELETE CASCADE
+ anime_genres           | anime_genres_pkey             | PRIMARY KEY (anime_id, genre_id)
+ anime_stats            | anime_stats_anime_id_fkey     | FOREIGN KEY (anime_id) REFERENCES anime(id) ON DELETE CASCADE
+ anime_stats            | anime_stats_pkey              | PRIMARY KEY (anime_id)
+ user_anime             | user_anime_anime_id_fkey      | FOREIGN KEY (anime_id) REFERENCES anime(id) ON DELETE CASCADE
+ user_anime             | user_anime_episodes_nonneg    | CHECK ((episodes_watched >= 0))
+ user_anime             | user_anime_pkey               | PRIMARY KEY (user_id, anime_id)
+ user_anime             | user_anime_score_range        | CHECK (((score >= 1) AND (score <= 10)))
+ user_anime             | user_anime_user_id_fkey       | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+ anime_stats_dirty      | anime_stats_dirty_pkey        | PRIMARY KEY (anime_id)
+ reviews                | reviews_anime_id_fkey         | FOREIGN KEY (anime_id) REFERENCES anime(id) ON DELETE CASCADE
+ reviews                | reviews_one_per_anime         | UNIQUE (user_id, anime_id)
+ reviews                | reviews_pkey                  | PRIMARY KEY (id)
+ reviews                | reviews_score_range           | CHECK (((score >= 1) AND (score <= 10)))
+ reviews                | reviews_text_length           | CHECK (((char_length(text) >= 1) AND (char_length(text) <= 20000)))
+ reviews                | reviews_user_id_fkey          | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+ user_activity          | user_activity_anime_id_fkey   | FOREIGN KEY (anime_id) REFERENCES anime(id) ON DELETE CASCADE
+ user_activity          | user_activity_pkey            | PRIMARY KEY (id, created_at)
+ user_activity          | user_activity_user_id_fkey    | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+ user_activity_default  | user_activity_anime_id_fkey   | FOREIGN KEY (anime_id) REFERENCES anime(id) ON DELETE CASCADE
+ user_activity_default  | user_activity_default_pkey    | PRIMARY KEY (id, created_at)
+ user_activity_default  | user_activity_user_id_fkey    | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+ topics                 | topics_anime_id_fkey          | FOREIGN KEY (anime_id) REFERENCES anime(id) ON DELETE CASCADE
+ topics                 | topics_author_id_fkey         | FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL
+ topics                 | topics_body_length            | CHECK (((char_length(body) >= 1) AND (char_length(body) <= 20000)))
+ topics                 | topics_pkey                   | PRIMARY KEY (id)
+ topics                 | topics_title_length           | CHECK ((char_length((title)::text) >= 1))
+ comments               | comments_author_id_fkey       | FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL
+ comments               | comments_body_length          | CHECK (((char_length(body) >= 1) AND (char_length(body) <= 10000)))
+ comments               | comments_pkey                 | PRIMARY KEY (id, created_at)
+ comments               | comments_topic_id_fkey        | FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE CASCADE
+ comments_default       | comments_author_id_fkey       | FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL
+ comments_default       | comments_body_length          | CHECK (((char_length(body) >= 1) AND (char_length(body) <= 10000)))
+ comments_default       | comments_default_pkey         | PRIMARY KEY (id, created_at)
+ comments_default       | comments_topic_id_fkey        | FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE CASCADE
+ recommendations        | recommendations_anime_id_fkey | FOREIGN KEY (anime_id) REFERENCES anime(id) ON DELETE CASCADE
+ recommendations        | recommendations_pkey          | PRIMARY KEY (user_id, anime_id)
+ recommendations        | recommendations_user_id_fkey  | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+ user_activity_p2026_11 | user_activity_anime_id_fkey   | FOREIGN KEY (anime_id) REFERENCES anime(id) ON DELETE CASCADE
+ user_activity_p2026_11 | user_activity_p2026_11_pkey   | PRIMARY KEY (id, created_at)
+ user_activity_p2026_11 | user_activity_user_id_fkey    | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+ comments_p2026         | comments_author_id_fkey       | FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL
+ comments_p2026         | comments_body_length          | CHECK (((char_length(body) >= 1) AND (char_length(body) <= 10000)))
+ comments_p2026         | comments_p2026_pkey           | PRIMARY KEY (id, created_at)
+ comments_p2026         | comments_topic_id_fkey        | FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE CASCADE
+ user_activity_p2026_12 | user_activity_anime_id_fkey   | FOREIGN KEY (anime_id) REFERENCES anime(id) ON DELETE CASCADE
+ user_activity_p2026_12 | user_activity_p2026_12_pkey   | PRIMARY KEY (id, created_at)
+ user_activity_p2026_12 | user_activity_user_id_fkey    | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+ user_activity_p2027_01 | user_activity_anime_id_fkey   | FOREIGN KEY (anime_id) REFERENCES anime(id) ON DELETE CASCADE
+ user_activity_p2027_01 | user_activity_p2027_01_pkey   | PRIMARY KEY (id, created_at)
+ user_activity_p2027_01 | user_activity_user_id_fkey    | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+ comments_p2027         | comments_author_id_fkey       | FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL
+ comments_p2027         | comments_body_length          | CHECK (((char_length(body) >= 1) AND (char_length(body) <= 10000)))
+ comments_p2027         | comments_p2027_pkey           | PRIMARY KEY (id, created_at)
+ comments_p2027         | comments_topic_id_fkey        | FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE CASCADE
+ user_activity_p2027_02 | user_activity_anime_id_fkey   | FOREIGN KEY (anime_id) REFERENCES anime(id) ON DELETE CASCADE
+ user_activity_p2027_02 | user_activity_p2027_02_pkey   | PRIMARY KEY (id, created_at)
+ user_activity_p2027_02 | user_activity_user_id_fkey    | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+(73 rows)
+
+     relation     |             tgname             | tgenabled |                                                                                     definition
+------------------+--------------------------------+-----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ user_anime       | user_anime_mark_stats_dirty    | O         | CREATE TRIGGER user_anime_mark_stats_dirty AFTER INSERT OR DELETE OR UPDATE OF status, score, anime_id ON public.user_anime FOR EACH ROW EXECUTE FUNCTION mark_anime_stats_dirty()
+ user_anime       | user_anime_set_updated_at      | O         | CREATE TRIGGER user_anime_set_updated_at BEFORE UPDATE ON public.user_anime FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+ reviews          | reviews_set_updated_at         | O         | CREATE TRIGGER reviews_set_updated_at BEFORE UPDATE ON public.reviews FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+ comments         | comments_check_parent          | O         | CREATE TRIGGER comments_check_parent BEFORE INSERT OR UPDATE OF parent_id, topic_id ON public.comments FOR EACH ROW EXECUTE FUNCTION check_comment_parent()
+ comments         | comments_update_topic_counters | O         | CREATE TRIGGER comments_update_topic_counters AFTER INSERT OR DELETE ON public.comments FOR EACH ROW EXECUTE FUNCTION update_topic_counters()
+ comments_default | comments_check_parent          | O         | CREATE TRIGGER comments_check_parent BEFORE INSERT OR UPDATE OF parent_id, topic_id ON public.comments_default FOR EACH ROW EXECUTE FUNCTION check_comment_parent()
+ comments_default | comments_update_topic_counters | O         | CREATE TRIGGER comments_update_topic_counters AFTER INSERT OR DELETE ON public.comments_default FOR EACH ROW EXECUTE FUNCTION update_topic_counters()
+ comments_p2026   | comments_check_parent          | O         | CREATE TRIGGER comments_check_parent BEFORE INSERT OR UPDATE OF parent_id, topic_id ON public.comments_p2026 FOR EACH ROW EXECUTE FUNCTION check_comment_parent()
+ comments_p2026   | comments_update_topic_counters | O         | CREATE TRIGGER comments_update_topic_counters AFTER INSERT OR DELETE ON public.comments_p2026 FOR EACH ROW EXECUTE FUNCTION update_topic_counters()
+ comments_p2027   | comments_check_parent          | O         | CREATE TRIGGER comments_check_parent BEFORE INSERT OR UPDATE OF parent_id, topic_id ON public.comments_p2027 FOR EACH ROW EXECUTE FUNCTION check_comment_parent()
+ comments_p2027   | comments_update_topic_counters | O         | CREATE TRIGGER comments_update_topic_counters AFTER INSERT OR DELETE ON public.comments_p2027 FOR EACH ROW EXECUTE FUNCTION update_topic_counters()
+(11 rows)
+
+         relid          |  parentrelid  | isleaf | level
+------------------------+---------------+--------+-------
+ user_activity          |               | f      |     0
+ user_activity_default  | user_activity | t      |     1
+ user_activity_p2026_11 | user_activity | t      |     1
+ user_activity_p2026_12 | user_activity | t      |     1
+ user_activity_p2027_01 | user_activity | t      |     1
+ user_activity_p2027_02 | user_activity | t      |     1
+(6 rows)
+
+      relid       | parentrelid | isleaf | level
+------------------+-------------+--------+-------
+ comments         |             | f      |     0
+ comments_default | comments    | t      |     1
+ comments_p2026   | comments    | t      |     1
+ comments_p2027   | comments    | t      |     1
+(4 rows)
+
+psql:docs/db-validation-2026-11-29/schema_inventory.sql:29: NOTICE:  PASS: migration head, workload, expected/valid indexes, SET NULL, partition routing, trigger counters
+DO

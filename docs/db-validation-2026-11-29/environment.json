@@ -1,0 +1,47 @@
+{
+  "postgresql": "16.16",
+  "python": "3.12.16",
+  "base_commit": "297b464ee32348ae8d5bf01e1eb192a6230f91cf",
+  "settings": {
+    "enable_seqscan": "on",
+    "enable_partition_pruning": "on",
+    "random_page_cost": "4",
+    "work_mem": "4MB",
+    "timezone": "Europe/Moscow"
+  },
+  "counts": {
+    "anime": 6000,
+    "users": 500,
+    "user_anime": 300000,
+    "user_activity": 300000,
+    "topics": 200,
+    "comments": 60000
+  },
+  "partitions": [
+    {
+      "relation": "comments_p2026",
+      "rows": 30000
+    },
+    {
+      "relation": "comments_p2027",
+      "rows": 30000
+    },
+    {
+      "relation": "user_activity_p2026_11",
+      "rows": 100000
+    },
+    {
+      "relation": "user_activity_p2026_12",
+      "rows": 100000
+    },
+    {
+      "relation": "user_activity_p2027_01",
+      "rows": 100000
+    }
+  ],
+  "ties": {
+    "user_anime": 3,
+    "user_activity": 4,
+    "comments": 3
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "group": "list/all",
+    "status": "PASS",
+    "rows": 600,
+    "pages": 12,
+    "page_size": 50,
+    "first_middle_last": [
+      1,
+      6,
+      12
+    ],
+    "no_duplicates_or_omissions": true,
+    "empty_after_last": true
+  },
+  {
+    "group": "list/watching",
+    "status": "PASS",
+    "rows": 120,
+    "pages": 3,
+    "page_size": 50,
+    "first_middle_last": [
+      1,
+      2,
+      3
+    ],
+    "no_duplicates_or_omissions": true,
+    "empty_after_last": true
+  },
+  {
+    "group": "activity",
+    "status": "PASS",
+    "rows": 600,
+    "pages": 12,
+    "page_size": 50,
+    "first_middle_last": [
+      1,
+      6,
+      12
+    ],
+    "no_duplicates_or_omissions": true,
+    "empty_after_last": true
+  },
+  {
+    "group": "comments",
+    "status": "PASS",
+    "rows": 300,
+    "pages": 6,
+    "page_size": 50,
+    "first_middle_last": [
+      1,
+      3,
+      6
+    ],
+    "no_duplicates_or_omissions": true,
+    "empty_after_last": true
+  }
+]
