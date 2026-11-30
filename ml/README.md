@@ -2,8 +2,8 @@
 
 Рабочий контур: данные сайта → ALS/cold-start → топ-50 в PostgreSQL → внутренний API
 и `GET /api/v1/me/recommendations` backend. Backend добавляет карточки и исключает
-актуальный список пользователя при каждом чтении. Frontend ещё использует свои
-заглушки рекомендаций — переключение UI не входит в этот блок.
+актуальный список пользователя при каждом чтении. Frontend получает рекомендации
+через этот публичный маршрут backend.
 
 Исследовательские ноутбуки хранятся только локально в `ml/notebooks/` и не входят
 в Git. Упоминания ноутбуков ниже относятся к локальным экспериментам; для запуска
@@ -15,7 +15,16 @@
 Минимальная версия Python — **3.12**, проверено на 3.12; Python 3.10 не поддерживается.
 Нужен PostgreSQL со схемой backend. Инфраструктура, миграции и seed —
 в `docs/database.md`. ML не создаёт схему и не импортирует каталог самостоятельно.
-Из корня репозитория:
+Локально можно выбрать один процесс с полным стеком или два отдельных процесса.
+
+| Режим | Зависимости | Где выполняется обучение |
+|---|---|---|
+| Локальный полный сервис | `requirements.txt` | В том же процессе, при POST train |
+| Отдельный serving | `requirements-service.txt` | В сервисе по `ML_TRAINING_URL` |
+| Отдельный training или CLI | `requirements.txt` | В обучающем процессе |
+| Тесты и исследования | `requirements-dev.txt` (включает полный стек) | По сценарию теста/эксперимента |
+
+**Один процесс с полным стеком.** Из корня репозитория:
 
 ```bash
 cd ml
@@ -28,6 +37,32 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 80
 Для тестов/ноутбуков установите `requirements-dev.txt`. `requirements-service.txt`
 фиксирует HTTP/DB-зависимости, но сам по себе недостаточен для обучения.
 Backend запускается своим окружением на 8000: `uvicorn app.main:app --port 8000`.
+
+**Отдельные serving и training без Docker.** Оба процесса должны использовать
+одну БД со схемой backend. В первом терминале, из `ml/`, запустите обучение на 8002:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+OPENBLAS_NUM_THREADS=1 .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8002 --workers 1 --log-config logging.json
+```
+
+В окружении training и в dotenv-файлах `ML_TRAINING_URL` должна отсутствовать:
+этот процесс обучает локально, а не перенаправляет запросы. То же условие действует
+для полного сервиса на 8001 из первого примера.
+
+Во втором терминале, также из `ml/`, создайте лёгкое окружение и запустите выдачу:
+
+```bash
+python3.12 -m venv .venv-serving
+.venv-serving/bin/python -m pip install -r requirements-service.txt
+ML_TRAINING_URL=http://127.0.0.1:8002 OPENBLAS_NUM_THREADS=1 \
+  .venv-serving/bin/uvicorn app.main:app --host 127.0.0.1 --port 8001 --workers 1 --log-config logging.json
+```
+
+Команды train/status ниже отправляйте на serving (8001). Он передаст их training
+(8002). CLI запускайте Python из полного окружения `.venv`, а не `.venv-serving`.
+Без запущенного training выдача из БД работает; удалённые train/status возвращают 503.
 
 Настройки: переменные окружения > `ml/.env` > `backend/.env` > dev-defaults.
 Пути dotenv не зависят от cwd; пример — `ml/.env.example`.
@@ -214,7 +249,30 @@ OPENBLAS_NUM_THREADS=1 ml/.venv/bin/python tests/integration/recommendations_flo
 backend, а оба ML-контейнера поднимаются и удаляются отдельно. Не используйте
 URL общего стенда: сценарий запускает обучение и заменяет рекомендации.
 
-Тест применяет настоящий Alembic и seed, запускает оба HTTP-сервиса, регистрирует
+Для уже запущенной **выделенной тестовой пары** дополнительно передайте
+`--backend-url`. Например, при доступе через локальные порты или SSH-туннели:
+
+```bash
+TEST_DATABASE_URL=postgresql://anifolder:anifolder@127.0.0.1:5433/acceptance_ml_integration \
+OPENBLAS_NUM_THREADS=1 ml/.venv/bin/python tests/integration/recommendations_flow.py \
+  --backend-python /absolute/path/to/backend/python \
+  --backend-url http://127.0.0.1:8000 --ml-url http://127.0.0.1:8001
+```
+
+В этом режиме скрипт не запускает и не останавливает сервисы. `--backend-python`
+нужен для Alembic. До запуска backend, serving и training должны быть настроены
+на ту же отдельную **пустую** БД, что и `TEST_DATABASE_URL`; скрипт сам применит
+миграции и seed. Убедитесь в совпадении настроек: по HTTP скрипт не может проверить
+DSN чужого процесса. Разрешены только HTTP-адреса loopback без пути/логина/пароля;
+для удалённого контура используйте туннели, не открывая ML API наружу.
+
+Повторный прогон требует новой пустой тестовой БД. Сценарий не подходит для уже
+заполненной общей БД: он создаёт тестовых пользователей, запускает обучение для
+всех пользователей и проверяет откат публикации и восстановление соединения.
+Для приёмки на стенде Федора заранее выделите тестовую БД и экземпляры сервисов;
+успешный локальный прогон не заменяет проверку именно этого стенда.
+
+Тест применяет настоящий Alembic и seed, при необходимости запускает HTTP-сервисы, регистрирует
 пользователей, вызывает train, проверяет авторизацию/выдачу/изменение списка,
 PostgreSQL rollback и advisory lock. Сам БД не удаляет. Backend pytest/conftest,
 который пересоздаёт anifolder_test, не используется.
