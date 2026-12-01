@@ -34,9 +34,9 @@ logger = logging.getLogger(__name__)
 
 ANILIST_URL = "https://graphql.anilist.co"
 PER_PAGE = 50
-# AniList разрешает ~90 запросов/минуту: держим интервал с запасом
-REQUEST_INTERVAL = 0.7
-MAX_RETRIES = 3
+# AniList отдаёт x-ratelimit-limit: 30 запросов/минуту: держим ~28/мин с запасом
+REQUEST_INTERVAL = 2.1
+MAX_RETRIES = 4
 BACKOFF_BASE = 1.0
 
 CURSOR_KEY = "catalog:sync:updated_at"
@@ -52,10 +52,10 @@ STATUS_MAP = {
 }
 
 QUERY = """
-query ($page: Int!, $perPage: Int!, $updatedAtGreater: Int) {
+query ($page: Int!, $perPage: Int!, $sort: [MediaSort]) {
   Page(page: $page, perPage: $perPage) {
     pageInfo { hasNextPage }
-    media(type: ANIME, updatedAt_greater: $updatedAtGreater, sort: ID) {
+    media(type: ANIME, sort: $sort) {
       id
       idMal
       format
@@ -168,7 +168,7 @@ async def apply_media_batch(session: AsyncSession, medias: list[dict[str, Any]])
 
 
 class AniListClient:
-    """HTTP-клиент AniList с троттлингом (~85 запросов/мин) и повторами на 429/5xx."""
+    """HTTP-клиент AniList с троттлингом (~28 запросов/мин) и повторами на 429/5xx."""
 
     def __init__(self) -> None:
         self._http = httpx.AsyncClient(timeout=httpx.Timeout(30.0))
@@ -186,10 +186,10 @@ class AniListClient:
                 await asyncio.sleep(wait)
             self._last_request = asyncio.get_event_loop().time()
 
-    async def fetch_page(self, page: int, updated_at_greater: int | None) -> dict[str, Any]:
-        variables: dict[str, Any] = {"page": page, "perPage": PER_PAGE}
-        if updated_at_greater is not None:
-            variables["updatedAtGreater"] = updated_at_greater
+    async def fetch_page(self, page: int, sort: list[str]) -> dict[str, Any]:
+        # AniList убрал аргумент updatedAt_greater из Page.media: инкрементальный
+        # обход теперь идёт сортировкой UPDATED_AT_DESC с остановкой на клиенте.
+        variables: dict[str, Any] = {"page": page, "perPage": PER_PAGE, "sort": sort}
 
         last_error: Exception | None = None
         for attempt in range(MAX_RETRIES):
@@ -207,7 +207,8 @@ class AniListClient:
                 return response.json()
             except (httpx.HTTPStatusError, httpx.TransportError) as exc:
                 last_error = exc
-                delay = max(BACKOFF_BASE * (2 ** attempt), 5.0 if "429" in str(exc) else 0.0)
+                # 429: окно лимита минутное — короткий backoff не спасает, ждём дольше
+                delay = max(BACKOFF_BASE * (2 ** attempt), 20.0 if "429" in str(exc) else 0.0)
                 logger.warning(
                     "Запрос страницы %s неудачен (попытка %s/%s): %s — пауза %.1f с",
                     page, attempt + 1, MAX_RETRIES, exc, delay,
@@ -250,12 +251,13 @@ async def run(full: bool = False, max_pages: int | None = None) -> int:
 
     cursor = None if full else await _load_cursor(redis)
     if full or cursor is None:
-        updated_at_greater: int | None = None
+        sort = ["ID"]
         logger.info("Полный импорт каталога из AniList")
     else:
-        # строгое сравнение в AniList: пересекаем курсор на 1 секунду, upsert идемпотентен
-        updated_at_greater = cursor - 1
-        logger.info("Инкрементальный импорт: updatedAt > %s", updated_at_greater)
+        # Серверного фильтра updatedAt больше нет: идём от свежих и останавливаемся
+        # на первой странице, где updatedAt <= курсора (upsert идемпотентен).
+        sort = ["UPDATED_AT_DESC"]
+        logger.info("Инкрементальный импорт: свежие правки до updatedAt <= %s", cursor)
 
     client = AniListClient()
     total = 0
@@ -267,7 +269,7 @@ async def run(full: bool = False, max_pages: int | None = None) -> int:
     try:
         page = 1
         while True:
-            payload = await client.fetch_page(page, updated_at_greater)
+            payload = await client.fetch_page(page, sort)
             if payload.get("errors"):
                 raise RuntimeError(f"AniList вернул ошибки GraphQL на странице {page}: {payload['errors']}")
             data = payload.get("data", {}).get("Page", {})
@@ -284,6 +286,11 @@ async def run(full: bool = False, max_pages: int | None = None) -> int:
             if page % 10 == 0 or applied < PER_PAGE:
                 logger.info("Обработано страниц: %s, тайтлов: %s", page, total)
 
+            # Инкремент: страница с UPDATED_AT_DESC отсортирована по убыванию —
+            # если её минимум уже не свежее курсора, дальше идти нечего.
+            if cursor is not None and min(m.get("updatedAt") or 0 for m in medias) <= cursor:
+                completed = True
+                break
             if not data.get("pageInfo", {}).get("hasNextPage"):
                 completed = True
                 break

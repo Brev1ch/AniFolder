@@ -53,8 +53,8 @@ def fakes(monkeypatch):
             self.pages: dict = {}
             self.fail_media_ids: set[int] = set()
 
-        async def fetch_page(self, page: int, updated_at_greater):
-            state["calls"].append((page, updated_at_greater))
+        async def fetch_page(self, page: int, sort):
+            state["calls"].append((page, sort))
             payload = self.pages[page]
             if isinstance(payload, Exception):
                 raise payload
@@ -128,11 +128,29 @@ async def test_graphql_errors_are_not_an_empty_page(fakes) -> None:
     assert state["saved"] == []
 
 
-async def test_incremental_run_overlaps_cursor_by_one_second(fakes) -> None:
+async def test_incremental_run_uses_updated_desc_sort(fakes) -> None:
     state, client = fakes
     client.pages = {1: _payload(200, has_next=False, media_id=1)}
 
     await worker.run()
-    # строгое сравнение в AniList: первый запрос идёт с updatedAt > 99
-    assert state["calls"][0] == (1, 99)
+    # серверного фильтра updatedAt у AniList больше нет: инкремент идёт
+    # сортировкой от свежих правок, остановка — на клиенте
+    assert state["calls"][0] == (1, ["UPDATED_AT_DESC"])
     assert state["saved"] == [200]
+
+
+async def test_incremental_run_stops_at_cursor_page(fakes) -> None:
+    """Инкремент обрывается на странице, где минимальный updatedAt <= курсора:
+    страницы дальше не запрашиваются, курсор повышается до максимума пройденного."""
+    state, client = fakes
+    client.pages = {
+        1: _payload(300, has_next=True, media_id=1),
+        2: _payload(50, has_next=True, media_id=2),  # 50 <= курсора 100
+        3: _payload(10, has_next=False, media_id=3),  # не должна запрашиваться
+    }
+
+    total = await worker.run()
+
+    assert total == 2
+    assert [call[0] for call in state["calls"]] == [1, 2]
+    assert state["saved"] == [300]
