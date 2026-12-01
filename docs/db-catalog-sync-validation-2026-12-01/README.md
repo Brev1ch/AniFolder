@@ -68,7 +68,7 @@ python -m app.workers.catalog_sync --full --max-pages 80
 
 [SQL](integrity_checks.sql), [вывод SQL](integrity-sql-pg16.txt), [скрипт точной сверки](check_integrity.py), [машинный результат](integrity.json).
 
-Все 4000 captured Media ID уникальны и точно совпадают с набором anime.anilist_id в БД. Набор пар (anilist_id, genre.name_en) сравнен **целиком** по всем 80 страницам: 11032 ожидаемых = 11032 фактических, 0 missing/extra. Orphan links, duplicate links, duplicate anilist_id и invalid indexes — 0. После локальных rollback title_ru снова NULL у всех импортированных тайтлов.
+Все 4000 captured Media ID уникальны и точно совпадают с набором anime.anilist_id в БД. Набор пар (anilist_id, genre.name_en) сравнен **целиком** по всем 80 страницам: 11032 ожидаемых = 11032 фактических, 0 missing/extra. Orphan links, duplicate links, duplicate anilist_id и invalid indexes — 0. После локальных rollback title_ru снова NULL у всех импортированных тайтлов. В саморевью дополнительно сверены все source-managed поля 4000 тайтлов и все 18 миграционных переводов жанров; synced_at как служебное время отдельно не сравнивается.
 
 ## Повторный upsert и частичные сбои — только локально
 
@@ -83,7 +83,7 @@ python -m app.workers.catalog_sync --full --max-pages 80
 
 ## Найденный пограничный риск: равная watermark секунда
 
-**P2 / требуется решение команды.** [catalog_sync.py:289](../../backend/app/workers/catalog_sync.py#L289): после применения страницы `min(updatedAt) <= cursor` завершает проход и сохраняет максимум.
+**P2 / требуется решение команды.** [catalog_sync.py:291](../../backend/app/workers/catalog_sync.py#L291): после применения страницы `min(updatedAt) <= cursor` завершает проход и сохраняет максимум.
 
 Условие риска: после предыдущего snapshot появились поздние изменения в той же односекундной корзине updatedAt, что старый watermark. Равные timestamp занимают несколько страниц. Такая гонка не была наблюдена в живом импорте; контролируемое воспроизведение проверяет защиту от неё, не утверждает её частоту в AniList.
 
@@ -104,4 +104,6 @@ Backend самостоятельно не исправлялся; отдельн
 
 Использовать только новые отдельные PostgreSQL/Redis. Установить backend/requirements.txt в Python3.12, применить alembic upgrade head. DSN передавать через DATABASE_URL/REDIS_URL либо REVIEW_DATABASE_URL/REVIEW_REDIS_URL, не сохранять в repo. Runner требует пустой каталог anime и свежий Redis key, записывает исходные payload в SYNC_RAW_PAGES вне repo и запускает точный CLI. Повторный запуск требует нового изолированного окружения, а не очистки общего Redis.
 
-Сначала run_import.py, затем local_checks.py и check_integrity.py (для app imports — PYTHONPATH=backend или запуск из backend). Для check_integrity.py нужен PG_LOG_PATH временного сервера. Независимый cursor-reproducer не требует сети. Саморевью фиксируется отдельным содержательным коммитом; секреты, сырые API payload, venv/бинарники/серверные журналы не входят в PR.
+Сначала run_import.py, затем local_checks.py и check_integrity.py (для app imports — PYTHONPATH=backend или запуск из backend). Для check_integrity.py нужен PG_LOG_PATH временного сервера. Независимый cursor-reproducer не требует сети. Саморевью проведено отдельно: [SELF_REVIEW.md](SELF_REVIEW.md). Добавлены расширенная source-сверка, защита raw payload от repo/перезаписи и [offline gate](verify_evidence.py) ([итог](verification.json)); gate сохраняет известный контролируемый FAIL. Секреты, сырые API payload, venv/бинарники/серверные журналы не входят в PR.
+
+Временные PG16 и Redis после завершения проверок остановлены; данные PG и raw payload не удалялись.

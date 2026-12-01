@@ -1,0 +1,17 @@
+{
+  "evidence_consistency": "PASS",
+  "full_tests_passed": 137,
+  "sync_tests_passed": 15,
+  "live_import": "PASS",
+  "imported_anime": 4000,
+  "elapsed_seconds": 167.813,
+  "http_status_counts": {
+    "200": 80
+  },
+  "observed_rate_limit_respected": true,
+  "exact_source_integrity": "PASS",
+  "normal_upsert_and_cursor_cases": "PASS",
+  "equal_watermark_late_update_case": "FAIL (controlled, not observed live)",
+  "backend_fix": "BLOCKED pending agreement; backend unchanged",
+  "observability_limit": "No observed waits/errors; sampling cannot exclude shorter transient waits."
+}

@@ -9,7 +9,16 @@ from redis.asyncio import Redis
 
 OUT=Path(__file__).resolve().parent
 
+def validate_raw_directory(raw):
+    raw=Path(raw).resolve()
+    if raw.is_relative_to(OUT.parents[1].resolve()):
+        raise ValueError('Raw API pages must stay outside the repository')
+    if raw.exists():
+        raise ValueError('Use a fresh raw-page directory; existing payload must not be overwritten')
+    return raw
+
 async def main():
+    raw=validate_raw_directory(os.environ['SYNC_RAW_PAGES'])
     url=os.environ['REVIEW_DATABASE_URL'];redis_url=os.environ['REVIEW_REDIS_URL']
     db=await asyncpg.connect(url.replace('postgresql+asyncpg://','postgresql://'))
     redis=Redis.from_url(redis_url,decode_responses=True)
@@ -19,7 +28,7 @@ async def main():
     await redis.set('catalog:sync:updated_at',100)
     cursor_before=await redis.get('catalog:sync:updated_at')
     baseline=dict(await db.fetchrow("SELECT deadlocks,conflicts FROM pg_stat_database WHERE datname=current_database()"))
-    raw=Path(os.environ['SYNC_RAW_PAGES']);raw.mkdir()
+    raw.mkdir()
     instrument=raw.parent/'instrument';instrument.mkdir()
     instrument.joinpath('sitecustomize.py').write_text("import os,runpy\nrunpy.run_path(os.environ['SYNC_OBSERVER_MODULE'])['install']()\n")
     trace=OUT/'http-trace.jsonl';trace.write_text('')
@@ -56,4 +65,4 @@ async def main():
     print(json.dumps(stats,indent=2),flush=True)
     await redis.aclose();await db.close()
 
-asyncio.run(main())
+if __name__=='__main__':asyncio.run(main())

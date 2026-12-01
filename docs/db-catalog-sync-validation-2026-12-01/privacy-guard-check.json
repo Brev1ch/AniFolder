@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "repository_payload_path_rejected": true,
+  "existing_payload_path_rejected": true,
+  "fresh_external_path_accepted": true,
+  "network_or_database_access": false
+}

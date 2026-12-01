@@ -3,6 +3,8 @@
   "captured_pages": 80,
   "captured_media": 4000,
   "database_anime": 4000,
+  "mapped_fields_matched": 4000,
+  "seed_translations_verified": 18,
   "missing_ids": 0,
   "extra_ids": 0,
   "expected_genre_links": 11032,
