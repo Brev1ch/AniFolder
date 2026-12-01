@@ -1,0 +1,31 @@
+{
+  "scenario": "A change made after the prior snapshot, in the same one-second updatedAt bucket as its cursor, spans pages",
+  "status": "FAIL (controlled edge case; not observed in live import)",
+  "results": [
+    {
+      "run": 1,
+      "requested_pages": [
+        1
+      ],
+      "applied_ids": [
+        1,
+        2
+      ],
+      "missed_equal_watermark_id": 3,
+      "cursor_after": "300"
+    },
+    {
+      "run": 2,
+      "requested_pages": [
+        1
+      ],
+      "applied_ids": [
+        1,
+        2
+      ],
+      "missed_equal_watermark_id": 3,
+      "cursor_after": "300"
+    }
+  ],
+  "recommendation": "Discuss consuming all rows equal to the old watermark (stop at strictly older time), overlap and stable tie ordering; add multi-page equal-timestamp and concurrent-change regressions."
+}

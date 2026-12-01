@@ -1,0 +1,16 @@
+{
+  "base_commit": "79cb0ebcb331972805149623b3d350b57d295370",
+  "postgresql": "16.16",
+  "python": "3.12.16",
+  "redis": "8.0.5",
+  "migrations": "0002",
+  "worker_settings": {
+    "request_interval_seconds": 2.1,
+    "max_retries": 4,
+    "per_page": 50,
+    "http_timeout_seconds": 30
+  },
+  "raw_pages_published": false,
+  "observer": "HTTPX observational hooks only; request body, throttle, retries unchanged",
+  "connection_secrets_published": false
+}

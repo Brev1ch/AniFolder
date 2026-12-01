@@ -1,0 +1,34 @@
+ anime | unique_anilist_ids | localized_titles | missing_mal_id
+-------+--------------------+------------------+----------------
+  4000 |               4000 |                0 |              3
+(1 row)
+
+ genres | translated_genres
+--------+-------------------
+     19 |                18
+(1 row)
+
+ links
+-------
+ 11032
+(1 row)
+
+ duplicate_anilist_ids
+-----------------------
+                     0
+(1 row)
+
+ orphan_links
+--------------
+            0
+(1 row)
+
+ duplicate_links
+-----------------
+               0
+(1 row)
+
+ invalid_indexes
+-----------------
+               0
+(1 row)

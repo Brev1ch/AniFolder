@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "captured_pages": 80,
+  "captured_media": 4000,
+  "database_anime": 4000,
+  "missing_ids": 0,
+  "extra_ids": 0,
+  "expected_genre_links": 11032,
+  "actual_genre_links": 11032,
+  "missing_links": 0,
+  "extra_links": 0
+}
+{
+  "scope": "isolated import database; PostgreSQL log through integrity check",
+  "log_lock_waits": true,
+  "deadlock_timeout": "100ms",
+  "error_lines": 0,
+  "long_lock_wait_lines": 0,
+  "deadlock_lines": 0,
+  "statement_timeout_lines": 0,
+  "lock_timeout_lines": 0,
+  "actual_max_sampling_gap_seconds": 0.25200000000000955,
+  "limitation": "Sampling does not prove absence of transient waits below the sample interval; log_lock_waits covers waits longer than 100ms."
+}

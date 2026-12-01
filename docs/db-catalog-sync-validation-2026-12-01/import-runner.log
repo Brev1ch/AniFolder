@@ -1,0 +1,39 @@
+{
+  "exit_code": 0,
+  "outer_timeout": false,
+  "elapsed_seconds": 167.813,
+  "anime_count": 4000,
+  "genre_count": 19,
+  "link_count": 11032,
+  "cursor_before": "100",
+  "cursor_after": "100",
+  "monitor_samples": 669,
+  "max_lock_waiters": 0,
+  "max_ungranted_locks": 0,
+  "max_blockers": 0,
+  "max_observed_query_ms": 0.368,
+  "deadlocks_delta": 0,
+  "conflicts_delta": 0,
+  "monitor_interval_seconds": 0.25,
+  "pg_timeouts": {
+    "statement_timeout": "0",
+    "lock_timeout": "0",
+    "deadlock_timeout": "100ms",
+    "log_lock_waits": "on"
+  },
+  "http": {
+    "requests": 80,
+    "responses": 80,
+    "status_counts": {
+      "200": 80
+    },
+    "graphql_errors": 0,
+    "requests_without_response": 0,
+    "min_start_interval_seconds": 2.1007252379999954,
+    "max_requests_in_60_seconds": 29,
+    "observed_limits": [
+      "30"
+    ],
+    "media_received": 4000
+  }
+}

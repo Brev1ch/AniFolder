@@ -1,0 +1,99 @@
+[
+  {
+    "case": "repeat_real_page_twice",
+    "status": "PASS",
+    "rows": 50,
+    "stable_internal_ids": true,
+    "stable_anime_count": 4000,
+    "translations_preserved": true,
+    "genre_snapshots_match": true
+  },
+  {
+    "case": "replace_empty_then_nonempty_genres_and_clear_mal_id",
+    "status": "PASS",
+    "other_title_unchanged": true
+  },
+  {
+    "case": "incremental_boundary_stops_at_old_page",
+    "status": "PASS",
+    "calls": [
+      {
+        "page": 1,
+        "sort": [
+          "UPDATED_AT_DESC"
+        ]
+      },
+      {
+        "page": 2,
+        "sort": [
+          "UPDATED_AT_DESC"
+        ]
+      }
+    ],
+    "cursor_after": "300"
+  },
+  {
+    "case": "failed_second_page_preserves_cursor",
+    "status": "PASS",
+    "calls": [
+      {
+        "page": 1,
+        "sort": [
+          "UPDATED_AT_DESC"
+        ]
+      },
+      {
+        "page": 2,
+        "sort": [
+          "UPDATED_AT_DESC"
+        ]
+      }
+    ],
+    "cursor_after": "100"
+  },
+  {
+    "case": "max_pages_preserves_cursor",
+    "status": "PASS",
+    "calls": [
+      {
+        "page": 1,
+        "sort": [
+          "ID"
+        ]
+      }
+    ],
+    "cursor_after": "100"
+  },
+  {
+    "case": "failed_fetch_preserves_cursor",
+    "status": "PASS",
+    "calls": [
+      {
+        "page": 1,
+        "sort": [
+          "UPDATED_AT_DESC"
+        ]
+      },
+      {
+        "page": 2,
+        "sort": [
+          "UPDATED_AT_DESC"
+        ]
+      }
+    ],
+    "cursor_after": "100"
+  },
+  {
+    "case": "late_equal_watermark_updates_across_pages",
+    "status": "FAIL",
+    "controlled_not_observed_in_live_import": true,
+    "calls": [
+      1
+    ],
+    "cursor_before": "100",
+    "cursor_after": "300",
+    "equal_timestamp_update_on_first_page_applied": true,
+    "equal_timestamp_update_on_next_page_not_applied": true,
+    "recommendation": "Discuss replay overlap: continue until strictly older timestamps, not <=; add multi-page equal-watermark regression."
+  }
+]
