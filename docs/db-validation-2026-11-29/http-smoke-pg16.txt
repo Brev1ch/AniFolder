@@ -1,0 +1,5 @@
+PASS live list all rows= 600 nonempty_pages= 12
+PASS live list watching rows= 120 nonempty_pages= 3
+PASS live activity rows= 600 pages= 12 empty_after_last=True
+PASS live comments rows= 300 pages= 6 empty_after_last=True
+PASS HTTP requests excluding readiness: 38
