@@ -19,8 +19,7 @@ def interactions(rows):
     return df
 
 
-# Пример из объяснения: у Ани 12 оценок, личное среднее 8,0
-# (кроме тайтлов ниже — ещё 9 записей completed: пять по 8 и четыре по 9).
+# 12 оценок со средним 8: девять дополнительных записей задают личную шкалу.
 ANYA = 1
 MONSTER, NARUTO, MUSHISHI, CLANNAD, BLEACH, ONE_PIECE = 1, 2, 3, 4, 5, 6
 ANYA_ROWS = [
@@ -39,15 +38,15 @@ def weight_of(df, weights, anime):
 
 def test_hand_example():
     df = interactions(ANYA_ROWS)
-    assert df.score.mean() == pytest.approx(8.0)  # проверка самого примера
+    assert df.score.mean() == pytest.approx(8.0)
     weights = interaction_weights(df)
 
     assert weight_of(df, weights, MONSTER) == pytest.approx(1.4)  # 1 + 0,2 × (10 − 8)
     assert weight_of(df, weights, NARUTO) == pytest.approx(0.8)  # 1 + 0,2 × (7 − 8)
-    assert weight_of(df, weights, MUSHISHI) == pytest.approx(1.0)  # без оценки — вес статуса
+    assert weight_of(df, weights, MUSHISHI) == pytest.approx(1.0)
     assert weight_of(df, weights, CLANNAD) == pytest.approx(0.5)
-    assert weight_of(df, weights, BLEACH) == 0.0  # оценка ниже 5
-    assert weight_of(df, weights, ONE_PIECE) == 0.0  # брошено
+    assert weight_of(df, weights, BLEACH) == 0.0
+    assert weight_of(df, weights, ONE_PIECE) == 0.0
 
 
 def test_weighted_interactions_drops_zero_weights_only():
@@ -67,9 +66,8 @@ def test_adjustment_is_clipped():
 
 
 def test_few_scores_use_global_mean():
-    # у пользователя 2 одна оценка: сравниваем с общим средним 7, а не с ней самой
+    # Единственная оценка пользователя сравнивается с общим средним 44/6.
     df = interactions([(1, i, "completed", 7, 0) for i in range(5)] + [(2, 10, "completed", 9, 0)])
-    # общее среднее (7×5 + 9) / 6 = 7,33
     assert score_adjustment(df)[-1] == pytest.approx(1 + 0.2 * (9 - 44 / 6))
     # с личным средним было бы ровно 1
     assert score_adjustment(df, min_user_scores=1)[-1] == pytest.approx(1.0)

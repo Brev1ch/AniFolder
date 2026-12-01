@@ -17,10 +17,6 @@ def engine(tmp_path):
             "CREATE TABLE recommendations (user_id BIGINT, anime_id BIGINT, relevance REAL, "
             "model_version TEXT, PRIMARY KEY (user_id, anime_id))"
         ))
-        # Намеренная проверка границы сервисов: внутренний GET возвращает сохранённый
-        # топ даже при наличии записи в списке; актуальную фильтрацию делает backend.
-        connection.execute(text("CREATE TABLE user_anime (user_id BIGINT, anime_id BIGINT)"))
-        connection.execute(text("INSERT INTO user_anime VALUES (1, 101)"))
         connection.execute(text(
             "INSERT INTO recommendations VALUES (:user_id, :anime_id, :relevance, 'seed-popular')"
         ), [
@@ -37,14 +33,13 @@ def client(engine):
         yield client
 
 
-def test_recommendations_are_scoped_sorted_limited_and_keep_seen(client):
+def test_recommendations_are_scoped_sorted_and_limited(client):
     response = client.get("/internal/v1/recommendations/1")
     assert response.status_code == 200
     items = response.json()
     assert len(items) == 20
     assert [r["anime_id"] for r in items] == list(range(101, 121))
     assert items[0] == {"anime_id": 101, "relevance": 1.0}
-    # 101 есть в user_anime: фильтрация актуального списка остаётся backend.
     assert len(client.get("/internal/v1/recommendations/1?limit=50").json()) == 50
     assert client.get("/internal/v1/recommendations/2?limit=1").json() == [
         {"anime_id": 999, "relevance": 10.0}

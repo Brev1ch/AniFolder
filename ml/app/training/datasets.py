@@ -1,21 +1,12 @@
-"""Загрузка взаимодействий «пользователь — тайтл» для обучения.
-
-Источники:
-- списки AniList, собранные краулером (parquet в ml/data/anilist/lists);
-- таблица user_anime нашей БД.
-
-Все функции возвращают таблицу с колонками INTERACTION_COLUMNS, статусы
-в нашем формате (planned/watching/completed/on_hold/dropped).
-"""
+"""Загрузка и нормализация взаимодействий из AniList parquet и user_anime."""
 
 from __future__ import annotations
 
 import logging
-import os
 from pathlib import Path
 
 import pandas as pd
-from sqlalchemy import Engine, create_engine, text
+from sqlalchemy import Engine, text
 
 log = logging.getLogger(__name__)
 
@@ -34,15 +25,6 @@ ANILIST_STATUS = {
 }
 
 
-def make_engine(url: str | None = None) -> Engine:
-    """Engine по DATABASE_URL. Бэкенд пишет адрес для asyncpg, мы работаем через psycopg."""
-    url = url or os.environ["DATABASE_URL"]
-    url = url.replace("+asyncpg", "+psycopg")
-    if url.startswith("postgresql://"):
-        url = url.replace("postgresql://", "postgresql+psycopg://", 1)
-    return create_engine(url)
-
-
 def normalize_anilist(raw: pd.DataFrame) -> pd.DataFrame:
     """Сырые строки краулера → наш формат. anime_id здесь ещё id AniList."""
     df = raw.copy()
@@ -56,7 +38,7 @@ def normalize_anilist(raw: pd.DataFrame) -> pd.DataFrame:
 
 
 def load_anilist(path: Path = DEFAULT_ANILIST_DIR) -> pd.DataFrame:
-    """Данные краулера, anime_id — id AniList (для EDA, пока каталог не заполнен)."""
+    """Загружает данные краулера; anime_id остаётся в пространстве ID AniList."""
     return normalize_anilist(pd.read_parquet(path))
 
 

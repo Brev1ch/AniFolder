@@ -5,6 +5,7 @@ course.md
 __pycache__/
 *.pyc
 .venv/
+ml/.venv-serving/
 .pytest_cache/
 
 # Node

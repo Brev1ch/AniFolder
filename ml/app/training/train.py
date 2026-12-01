@@ -1,4 +1,4 @@
-"""Обучение на данных сайта + optional AniList, публикация топ-50 в общей БД."""
+"""Обучение на данных сайта и необязательном снимке AniList; публикация топ-50."""
 from __future__ import annotations
 
 import argparse
@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 
 def fit_recommendations(history, users, genres, catalog, now):
-    """Прежние модели; при нехватке данных дополняем популярным/каталогом."""
+    """ALS и cold-start; короткие списки дополняются популярным и каталогом."""
     training = filter_interactions(history, min_user_items=5, min_item_users=5)
     weighted = weighted_interactions(training, score_coef=0, min_score=5,
                                      status_weights=DEFAULT_STATUS_WEIGHTS, half_life_days=None)

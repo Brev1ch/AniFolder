@@ -1,16 +1,7 @@
-"""Рекомендации по популярности: baseline для сравнения с ALS и холодный старт.
+"""Популярность и жанровые предпочтения для baseline и холодного старта.
 
-- PopularityRecommender — «популярное за последние window_days дней». EDA
-  (раздел 6) показал, что свежая популярность угадывает лучше популярности
-  за всё время: пользователи переходят к новому сезону.
-- GenrePopularityRecommender — то же, но тайтлы любимых жанров пользователя
-  поднимаются выше. Нужен новичкам с 1–4 записями, которых ALS не видит
-  из-за фильтра.
-
-Интерфейс общий с будущими моделями: fit(interactions) → recommend(user, k)
-и recommend_many(users, k) в формате, который принимает evaluate().
-Из рекомендаций всегда исключается всё, что уже есть в списке пользователя,
-включая брошенное.
+Исключения берутся из полной history, включая dropped. Окно популярности
+и выбор cold-start модели задаёт вызывающий код.
 """
 
 from __future__ import annotations
@@ -55,8 +46,7 @@ class PopularityRecommender:
         if self.window_days is not None:
             if now is None:
                 now = interactions["updated_at"].max()
-            # записи без updated_at в окно не попадают: когда их меняли, неизвестно;
-            # записи позже now — будущее, их тоже не считаем
+            # NaT и даты после now не входят в окно популярности.
             start = now - pd.Timedelta(days=self.window_days)
             counted = counted[(counted["updated_at"] >= start) & (counted["updated_at"] <= now)]
         counts = counted["anime_id"].value_counts()
@@ -122,8 +112,7 @@ class GenrePopularityRecommender(PopularityRecommender):
         genres = sorted({g for gs in self.item_genres.values() for g in gs})
         column = {g: j for j, g in enumerate(genres)}
 
-        # матрица «популярные тайтлы × жанры», строки нормированы: у тайтла
-        # с жанрами {драма, романтика} по 0,5 на каждый — так получается среднее
+        # Нормировка по числу жанров даёт среднее совпадение для тайтла.
         self.genre_matrix_ = np.zeros((len(self.items_), len(genres)))
         for i, item in enumerate(self.items_):
             item_genres = self.item_genres.get(item, ())
@@ -149,5 +138,5 @@ class GenrePopularityRecommender(PopularityRecommender):
             return self.items_
         match = self.genre_matrix_ @ pref
         scores = self.popularity_ * (1 + self.beta * match)
-        # items_ уже упорядочены по (популярность, anime_id), stable-сортировка сохраняет этот порядок при равенстве
+        # При равных scores сохраняем исходный порядок (популярность, anime_id).
         return self.items_[np.argsort(-scores, kind="stable")]

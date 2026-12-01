@@ -1,6 +1,5 @@
 """Чтение готовых рекомендаций и запуск обучения."""
 
-import logging
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Path, Query, Request
@@ -9,7 +8,6 @@ from pydantic import BaseModel, ConfigDict
 
 from app.db import RecommendationStore, get_store
 
-logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/internal/v1")
 
 
@@ -30,11 +28,7 @@ def recommendations(
     store: Annotated[RecommendationStore, Depends(get_store)],
     limit: Annotated[int, Query(ge=1, le=50)] = 20,
 ) -> list[dict]:
-    """Готовые строки в ID сайта; актуальный user_anime фильтрует backend.
-
-    Без сохранённых рекомендаций (включая неизвестного пользователя) — [].
-    При одинаковой relevance порядок стабилен по anime_id.
-    """
+    """Читает сохранённый топ; актуальный список пользователя фильтрует backend."""
     return store.recommendations(user_id, limit)
 
 

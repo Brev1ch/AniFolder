@@ -96,8 +96,7 @@ def test_chronological_split_rejects_dates_without_timezone():
                             test_start=pd.Timestamp("2026-03-01", tz="UTC"))
 
 
-# Пример из объяснения: в тесте у Ани {Clannad, Mushishi, Monster},
-# модель советует Monster, Naruto, Mushishi, Bleach, One Piece.
+# Из трёх релевантных тайтлов два попадают на позиции 1 и 3 в выдаче.
 CLANNAD, MUSHISHI, MONSTER, NARUTO, BLEACH, ONE_PIECE = 1, 2, 3, 4, 5, 6
 ANYA_RELEVANT = {CLANNAD, MUSHISHI, MONSTER}
 ANYA_RECS = [MONSTER, NARUTO, MUSHISHI, BLEACH, ONE_PIECE]

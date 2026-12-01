@@ -65,7 +65,7 @@ def test_recommend_many_feeds_evaluate():
     assert evaluate(recs, {1: {2}, 2: {3}}, k=1)["precision@1"] == pytest.approx(0.5)
 
 
-# Пример из объяснения: новичок Боря добавил 3 драмы, у двух ещё романтика.
+# Три драмы в истории пользователя, две из них также относятся к романтике.
 DRAMA, ROMANCE, ACTION = 1, 2, 3
 BORYA = 1
 TITLE_A, TITLE_B = 100, 200  # A — экшен (26 человек), B — драма и романтика (18)
@@ -98,7 +98,7 @@ def test_zero_beta_is_plain_popularity():
 
 
 def test_disliked_titles_do_not_shape_taste():
-    # драмы Боря бросил или оценил низко — жанр не любимый, остаётся экшен
+    # Dropped и низкие оценки не формируют жанровые предпочтения.
     df = interactions(
         crowd(TITLE_A, 18)
         + crowd(TITLE_B, 26)
